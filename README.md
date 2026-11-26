@@ -1,0 +1,208 @@
+# bisub
+
+**Two subtitle files in, one perfect bilingual file out — 中英双语字幕，一条命令对齐合并。**
+
+A zero-config Python command-line toolkit for bilingual subtitle creators: align
+Chinese and English, convert formats, repair timings, and check delivery quality.
+Python 3.9+; no runtime dependencies. OpenCC is optional for Chinese conversion.
+
+## Why
+
+- Stop copying Chinese and English lines between subtitle editors: merge by time overlap.
+- Ship clean files: repair legacy encodings, remove overlaps, and catch readability issues.
+- Keep your workflow portable: use SRT, WebVTT, or ASS with files and shell pipelines.
+
+## Install
+
+```sh
+pip install bisub
+```
+
+From a source checkout:
+
+```sh
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install -e .
+```
+
+For Simplified/Traditional Chinese conversion:
+
+```sh
+pip install 'bisub[zhconv]'
+```
+
+## Quickstart
+
+Merge Chinese and English, with Chinese lines first:
+
+```sh
+bisub merge zh.srt en.srt -o bilingual.srt
+```
+
+Each primary cue, in chronological order, selects the unused secondary cue with
+the greatest positive time overlap. Ties choose the earlier secondary cue (then
+its original input order). A paired cue retains primary start/end times. This is
+a deterministic one-to-one alignment; it does not translate, synchronize drift,
+or combine several secondary cues into a single primary cue. Unmatched cues from
+both files are kept in time order. Use `--drop-unmatched` to keep only pairs or
+`--swap` to put English first:
+
+```sh
+bisub merge zh.srt en.srt --swap --drop-unmatched -o english-first.srt
+```
+
+Convert between SRT, WebVTT, and ASS using file extensions:
+
+```sh
+bisub convert input.srt output.vtt
+bisub convert input.ass output.srt
+```
+
+Shift cues forward or backward; times clamp to zero, and cues ending before zero
+are dropped:
+
+```sh
+bisub shift input.srt --by 1.5s -o delayed.srt
+bisub shift input.srt --by -300ms -o earlier.srt
+```
+
+Wrap long lines and segment cues exceeding 20 reading units per second:
+
+```sh
+bisub split input.srt -o readable.srt
+bisub split input.srt --max-cps 18 --max-line 16 -o compact.srt
+```
+
+Segments receive duration proportional to reading units, with integer-millisecond
+boundaries and no lost time. Wrapping prefers word boundaries and breaks long
+words when needed. Splitting preserves text order and the entire original span:
+**it cannot reduce aggregate CPS without adding time or removing text**. The CPS
+limit triggers segmentation; it does not promise a lower resulting CPS. Use
+`check` afterward to see any remaining delivery issues.
+
+Repair encoding and cue structure, sort by start, drop empty cues, clamp each
+previous end to the next start when they overlap, and renumber:
+
+```sh
+bisub fix legacy.srt -o fixed.srt
+```
+
+Input encoding is detected as UTF-8 (including BOM), GB18030, or Big5. When both
+legacy encodings are valid, a common-character heuristic selects one (ties prefer
+GB18030); ambiguous bytes cannot always be identified perfectly. Output is
+always UTF-8 without BOM and uses LF newlines. Input files are only overwritten
+if explicitly selected as the output path.
+
+Check delivery quality, as a human-readable report or machine-readable JSON:
+
+```sh
+bisub check input.srt
+bisub check input.srt --json --strict
+bisub check input.srt --max-cps 24 --max-line 20 --min-duration .6 --max-duration 8
+```
+
+Empty cues, overlaps, and invalid timing are **errors**. Reading speed above 25
+units/s, excessive line length, durations below 0.5 seconds, and durations above
+7 seconds are **warnings**. Threshold comparisons are strict: equality passes.
+Nested overlaps are detected as well as adjacent ones. Exit status is 1 for
+errors, or for warnings with `--strict`; warnings alone otherwise return 0.
+JSON contains `errors`, `warnings`, and `issues`; each issue has `cue_index`,
+`code`, `severity`, and `message`. Issue codes are `empty`, `overlap`,
+`invalid_timing`, `cps`, `line_length`, `duration_short`, and `duration_long`.
+
+Convert only cue text between Chinese variants (OpenCC is loaded only here):
+
+```sh
+bisub zhconv input.srt --to tw -o traditional.srt
+bisub zhconv traditional.srt --to cn -o simplified.srt
+```
+
+Targets: `tw` (Taiwan Traditional), `hk` (Hong Kong Traditional), `cn` or `s`
+(Simplified), and `t` (Traditional). Timings are unchanged, subject to the output
+format's timestamp precision. This is text conversion, not translation. Missing
+OpenCC produces an install hint and exit status 1.
+
+Transformations write to stdout by default. Use `-` for stdin/stdout and an
+explicit format where an extension is unavailable:
+
+```sh
+bisub convert - - --from srt --to vtt < input.srt > output.vtt
+bisub shift - --input-format vtt --by -300ms < input.vtt > shifted.vtt
+```
+
+Streams default to SRT for input; stdout defaults to the input format. File
+extensions determine file output formats. `--input-format` (alias `--from`) and
+`--output-format` override inference; `convert` also accepts `--to` for output
+format. Merge accepts `--secondary-format` for its second input, and at most one
+merge input can be stdin. Run `bisub --help`, `bisub COMMAND --help`, or
+`python -m bisub --help` for details. Usage errors exit 2; runtime errors exit 1
+with a short `bisub:` message on stderr. Reports and subtitle output use stdout;
+malformed-block warnings use stderr.
+
+## Reading-speed model
+
+Reading units are consistent across CPS, wrapping, proportional splitting, and
+line QA:
+
+- CJK ideographs in U+3400–U+4DBF and U+4E00–U+9FFF, full-width punctuation,
+  Japanese kana, and Korean hangul count **1.0** per character.
+- All other non-whitespace characters (including Latin letters, digits, and
+  ASCII punctuation) count **0.5** each.
+- Spaces and other whitespace count **0**.
+
+CPS is reading units divided by cue duration in seconds. Default split threshold
+is **20 units/s**; QA warns above **25 units/s**. The default line limit is
+**21 units**, reduced to **18** for CJK-heavy lines (a majority of non-whitespace
+characters have weight 1). Setting a nondefault `--max-line` uses that limit for
+all text. Constants live together in `src/bisub/units.py`.
+
+## Format notes
+
+- **SRT:** tolerant of UTF-8 BOM, CRLF, comma/dot milliseconds, optional indices,
+  and extra blank lines. Invalid blocks are skipped and counted; a nonempty
+  file containing only malformed blocks fails with a friendly error. Empty cues
+  are retained for `check`/`fix` to inspect. Output indices are sequential.
+- **WebVTT:** supports `WEBVTT` headers, optional cue identifiers, and timestamps
+  with or without hours. NOTE, STYLE, and REGION blocks are skipped. Cue settings
+  are ignored and not preserved. Output always has a `WEBVTT` header.
+- **ASS:** basic conversion only. Reads `[Events]` Dialogue records, strips
+  `{...}` override tags, converts `\N`/`\n` to line breaks and `\h` to spaces.
+  Styles, positioning, karaoke, and other typesetting are not preserved.
+  Output has Script Info, one Default style, and Events. ASS centiseconds
+  truncate sub-centisecond precision; SRT/WebVTT retain milliseconds.
+- Content is plain text. HTML-like SRT/WebVTT markup is retained as text rather
+  than interpreted or normalized. ASS reserved markup cannot be round-tripped
+  literally through its override-tag syntax.
+
+The Python model is `Cue(index, start_ms, end_ms, lines)`; times are integer
+milliseconds and `lines` is a list of strings. Readers return a `ParseResult`
+with `.cues` and `.skipped_count`. Pure transformations return independent cue
+objects and leave their inputs untouched.
+
+## Testing
+
+<!-- TESTS: 208 passed -->
+
+From a checkout, install the test extra and run:
+
+```sh
+python -m pip install -e '.[test,zhconv]'
+pytest
+```
+
+`tests/conftest.py` adds `src` to the import path, so an editable install is not
+required when pytest and OpenCC are already available. The suite exercises the
+real OpenCC converter as well as the missing-dependency path. It covers weighted
+units, malformed input, legacy encodings, format round trips, timing operations,
+merge pairing, QA severity/JSON, stream IO, and CLI subprocess execution.
+
+## Roadmap
+
+- Lyrics → ASS workflows.
+- A TTS dubbing companion.
+- A small GUI for preview and manual alignment.
+
+## License
+
+MIT — see [LICENSE](LICENSE).

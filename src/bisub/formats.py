@@ -1,0 +1,130 @@
+"""Tolerant subtitle readers and deterministic plain-text format writers."""
+
+import re
+from typing import Iterable
+
+from .model import Cue, ParseResult
+
+STAMP = r"(?:\d{2,}:)?\d{2}:\d{2}[,.]\d{3}"
+TIMING = re.compile(r"^\s*(" + STAMP + r")\s*-->\s*(" + STAMP + r")(?:\s+.*)?$")
+ASS_FORMAT = "Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"
+
+
+def timestamp_ms(value: str) -> int:
+    """Parse a subtitle timestamp, rejecting out-of-range minutes/seconds."""
+    parts = value.replace(",", ".").split(":")
+    if len(parts) == 2:
+        parts.insert(0, "0")
+    hours, minutes = int(parts[0]), int(parts[1])
+    seconds, fraction = parts[2].split(".")
+    if minutes >= 60 or int(seconds) >= 60 or len(fraction) not in (2, 3):
+        raise ValueError("invalid timestamp: " + value)
+    return ((hours * 60 + minutes) * 60 + int(seconds)) * 1000 + int(fraction.ljust(3, "0"))
+
+
+def format_timestamp(ms: int, ass: bool = False, vtt: bool = False) -> str:
+    """Format a nonnegative time (ASS truncates to centiseconds)."""
+    hours, rest = divmod(max(0, ms), 3600000)
+    minutes, rest = divmod(rest, 60000)
+    seconds, millis = divmod(rest, 1000)
+    if ass:
+        return f"{hours}:{minutes:02}:{seconds:02}.{millis // 10:02}"
+    return f"{hours:02}:{minutes:02}:{seconds:02}{'.' if vtt else ','}{millis:03}"
+
+
+def _blocks(text: str) -> list:
+    return re.split(r"\n[ \t]*\n+", text.lstrip("\ufeff").replace("\r\n", "\n").replace("\r", "\n").strip())
+
+
+def _parse_timed(text: str, vtt: bool) -> ParseResult:
+    result = ParseResult()
+    for block in _blocks(text):
+        lines = block.splitlines()
+        if not lines:
+            continue
+        if vtt and lines[0].startswith("WEBVTT"):
+            continue
+        if vtt and (re.match(r"^NOTE(?:\s|$)", lines[0]) or lines[0] in ("STYLE", "REGION")):
+            continue
+        pos = 0 if "-->" in lines[0] else 1
+        match = TIMING.match(lines[pos]) if pos < len(lines) else None
+        if match is None:
+            result.skipped_count += 1
+            continue
+        try:
+            start, end = (timestamp_ms(value) for value in match.groups())
+            if end < start:
+                raise ValueError("end before start")
+        except ValueError:
+            result.skipped_count += 1
+            continue
+        index = int(lines[0]) if pos and lines[0].isdigit() else len(result.cues) + 1
+        result.cues.append(Cue(index, start, end, lines[pos + 1:]))
+    return result
+
+
+def parse_srt(text: str) -> ParseResult:
+    """Read SRT, accepting optional indices, BOM, CRLF and dot decimals."""
+    return _parse_timed(text, False)
+
+
+def parse_vtt(text: str) -> ParseResult:
+    """Read WebVTT cues, ignoring identifiers, NOTE blocks and settings."""
+    return _parse_timed(text, True)
+
+
+def parse_ass(text: str) -> ParseResult:
+    """Read basic ASS Events; discard styles and override tags."""
+    result = ParseResult()
+    events = False
+    fields = [part.strip().lower() for part in ASS_FORMAT.split(",")]
+    for line in text.lstrip("\ufeff").splitlines():
+        line = line.strip()
+        if line.startswith("["):
+            events = line.lower() == "[events]"
+        elif events and line.lower().startswith("format:"):
+            fields = [part.strip().lower() for part in line.split(":", 1)[1].split(",")]
+        elif events and line.lower().startswith("dialogue:"):
+            try:
+                values = line.split(":", 1)[1].split(",", len(fields) - 1)
+                entry = dict(zip(fields, values))
+                start, end = timestamp_ms(entry["start"].strip()), timestamp_ms(entry["end"].strip())
+                if len(values) != len(fields) or end < start:
+                    raise ValueError("invalid Dialogue")
+                content = re.sub(r"\{[^}]*\}", "", entry["text"])
+                content = content.replace(r"\N", "\n").replace(r"\n", "\n").replace(r"\h", " ")
+                result.cues.append(Cue(len(result.cues) + 1, start, end, content.split("\n")))
+            except (ValueError, KeyError, IndexError):
+                result.skipped_count += 1
+    return result
+
+
+def write_srt(cues: Iterable[Cue]) -> str:
+    """Serialize SRT with sequential numbering and comma milliseconds."""
+    blocks = [f"{i}\n{format_timestamp(c.start_ms)} --> {format_timestamp(c.end_ms)}\n" + "\n".join(c.lines)
+              for i, c in enumerate(cues, 1)]
+    return "\n\n".join(blocks) + ("\n\n" if blocks else "")
+
+
+def write_vtt(cues: Iterable[Cue]) -> str:
+    """Serialize WebVTT with a header and dot milliseconds."""
+    blocks = [f"{format_timestamp(c.start_ms, vtt=True)} --> {format_timestamp(c.end_ms, vtt=True)}\n" + "\n".join(c.lines)
+              for c in cues]
+    return "WEBVTT\n\n" + "\n\n".join(blocks) + ("\n\n" if blocks else "")
+
+
+def write_ass(cues: Iterable[Cue]) -> str:
+    """Serialize a minimal valid ASS file with one Default style."""
+    header = ("[Script Info]\nScriptType: v4.00+\nPlayResX: 1920\nPlayResY: 1080\n\n"
+              "[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, "
+              "OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, "
+              "Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
+              "Style: Default,Arial,48,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,"
+              "0,0,0,0,100,100,0,0,1,2,0,2,20,20,20,1\n\n[Events]\nFormat: " + ASS_FORMAT + "\n")
+    rows = [f"Dialogue: 0,{format_timestamp(c.start_ms, ass=True)},{format_timestamp(c.end_ms, ass=True)},"
+            + "Default,,0,0,0,," + r"\N".join(c.lines) for c in cues]
+    return header + "\n".join(rows) + ("\n" if rows else "")
+
+
+READERS = {"srt": parse_srt, "vtt": parse_vtt, "ass": parse_ass}
+WRITERS = {"srt": write_srt, "vtt": write_vtt, "ass": write_ass}
