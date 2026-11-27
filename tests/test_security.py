@@ -178,6 +178,18 @@ def test_api_readers_apply_size_limit_before_parsing(monkeypatch, reader):
         reader('中' * 4)
 
 
+@pytest.mark.parametrize('seed', range(71))
+def test_seeded_malformed_subtitle_inputs_never_escape_parser_boundary(seed):
+    from bisub.formats import parse_ass
+    rng = random.Random(seed)
+    alphabet = '0123456789:,.-<>[]{}\\Nn\t\r\n中あ한😀\u0301\u200d'
+    text = ''.join(rng.choice(alphabet) for _ in range(rng.randrange(0, 500)))
+    for reader in (parse_srt, parse_vtt, parse_ass):
+        result = reader(text)
+        assert result.skipped_count >= 0
+        assert all(cue.start_ms >= 0 and cue.end_ms >= cue.start_ms for cue in result.cues)
+
+
 @pytest.mark.parametrize('ass,vtt', [(False, False), (True, False), (False, True)])
 def test_timestamp_writers_enforce_reader_range(ass, vtt):
     from bisub.formats import MAX_TIMESTAMP_MS, format_timestamp

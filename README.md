@@ -145,8 +145,9 @@ malformed-block warnings use stderr.
 Reading units are consistent across CPS, wrapping, proportional splitting, and
 line QA:
 
-- CJK ideographs in U+3400–U+4DBF and U+4E00–U+9FFF, full-width punctuation,
-  Japanese kana, and Korean hangul count **1.0** per character.
+- CJK ideographs, including supplementary-plane extensions and compatibility
+  ideographs, full-width punctuation, Japanese kana, and Korean hangul count
+  **1.0** per character.
 - All other non-whitespace characters (including Latin letters, digits, and
   ASCII punctuation) count **0.5** each.
 - Spaces and other whitespace count **0**.
@@ -182,7 +183,7 @@ objects and leave their inputs untouched.
 
 ## Testing
 
-<!-- TESTS: 208 passed -->
+<!-- TESTS: 394 cases -->
 
 From a checkout, install the test extra and run:
 
@@ -195,7 +196,9 @@ pytest
 required when pytest and OpenCC are already available. The suite exercises the
 real OpenCC converter as well as the missing-dependency path. It covers weighted
 units, malformed input, legacy encodings, format round trips, timing operations,
-merge pairing, QA severity/JSON, stream IO, and CLI subprocess execution.
+merge pairing, QA severity/JSON, stream IO, CLI subprocess execution, and seeded
+malformed-input fuzz cases. Supplementary CJK ideographs and compatibility
+ideographs count as full reading units.
 
 ## Roadmap
 

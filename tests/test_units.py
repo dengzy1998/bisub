@@ -22,6 +22,15 @@ def test_character_units(char, expected):
     assert character_units(char) == expected
 
 
+@pytest.mark.parametrize("codepoint", [
+    0xF900, 0xFAFF, 0x20000, 0x2A6DF, 0x2A700, 0x2B73F, 0x2B740,
+    0x2B81F, 0x2B820, 0x2CEAF, 0x2CEB0, 0x2EBEF, 0x2EBF0, 0x2EE5F,
+    0x2F800, 0x2FA1F, 0x30000, 0x3134F, 0x31350, 0x323AF,
+])
+def test_cjk_extensions_and_compatibility_ideographs_are_full_units(codepoint):
+    assert character_units(chr(codepoint)) == 1
+
+
 def test_thresholds():
     assert DEFAULT_SPLIT_CPS == 20
     assert DEFAULT_CHECK_CPS == 25
