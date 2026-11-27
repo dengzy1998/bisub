@@ -45,13 +45,17 @@ def _check_text_size(text: str) -> None:
 
 def _blocks(text: str) -> list:
     _check_text_size(text)
-    return re.split(r"\n[ \t]*\n+", text.lstrip("\ufeff").replace("\r\n", "\n").replace("\r", "\n").strip())
+    normalized = text.lstrip("\ufeff").replace("\r\n", "\n").replace("\r", "\n")
+    return [block for block in re.split(r"\n[ \t]*\n+", normalized.lstrip().rstrip("\n"))
+            if block.strip()]
 
 
 def _parse_timed(text: str, vtt: bool) -> ParseResult:
     result = ParseResult()
     for block_number, block in enumerate(_blocks(text)):
-        lines = block.splitlines()
+        # Container newlines are already normalized; other Unicode/control
+        # separators belong to cue text and must not create extra text lines.
+        lines = block.split("\n")
         if not lines:
             continue
         if vtt and block_number == 0 and re.fullmatch(r"WEBVTT(?:[ \t].*)?", lines[0]):

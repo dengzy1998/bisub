@@ -194,11 +194,14 @@ output = write_vtt(shift(parsed.cues, 250))
 
 `Cue` uses integer milliseconds and a list of text lines. Parser and writer
 functions live in `bisub.formats`; transformations live in `bisub.operations`.
+SRT/WebVTT preserve leading and trailing spaces in cue text, including the
+last cue. CR/LF delimit container lines; other Unicode/control line separators
+remain literal cue text. Blank container separators are not cue text.
 QA thresholds must be finite; duration limits satisfy `0 <= minimum <= maximum`.
 
 ## Testing
 
-<!-- TESTS: 561 cases -->
+<!-- TESTS: 758 cases -->
 
 From a checkout, install the test extra and run:
 
@@ -249,3 +252,11 @@ into smaller files if that limit is reached.
 
 See [ROUND4_REVIEW.md](ROUND4_REVIEW.md) for API findings, dependency audit
 limits, large-input profiling, and verification evidence.
+
+## Round 5 review and benchmarks
+
+See [ROUND5_REVIEW.md](ROUND5_REVIEW.md) for fixes, API compatibility, dependency
+review and performance results. Run `python tools/benchmark.py` from a checkout
+to emit JSON with three timing samples, their median, a separate cProfile run,
+and a separate tracemalloc peak. Timing is descriptive, with no machine-specific
+pass/fail threshold. Python allocation peaks exclude native codec memory.
