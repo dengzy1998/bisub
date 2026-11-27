@@ -206,3 +206,22 @@ merge pairing, QA severity/JSON, stream IO, and CLI subprocess execution.
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+## Input and output safety
+
+Subtitle files and stdin are limited to 16 MiB; the parser APIs enforce the
+same UTF-8 size limit. Inputs must be regular files (explicit input symlinks to
+regular files are allowed), so devices and named pipes cannot make a file read
+block indefinitely. Timestamps accept ASCII digits and at most six hour digits.
+Malformed cue identifiers fall back to sequential numbering.
+
+Outputs use a private temporary file beside the destination and atomic
+replacement. Existing output symlinks and nonregular files are rejected;
+replacing a hardlink leaves its other names unchanged. In-place conversion is
+supported. Use output directories whose ownership and parent paths you trust;
+this CLI is not a sandbox for hostile concurrent directory renames.
+
+Long-line wrapping and ASS override stripping use linear scans. Merge uses a
+chronological sweep and stops with an explicit error after two million overlap
+comparisons on adversarially dense inputs. Split large overlapping collections
+into smaller files if that limit is reached.

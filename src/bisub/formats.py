@@ -4,26 +4,32 @@ import re
 from typing import Iterable
 
 from .model import Cue, ParseResult
+from .safeio import MAX_INPUT_BYTES
 
-STAMP = r"(?:\d{2,}:)?\d{2}:\d{2}[,.]\d{3}"
+STAMP = r"(?:[0-9]{2,6}:)?[0-9]{2}:[0-9]{2}[,.][0-9]{3}"
 TIMING = re.compile(r"^\s*(" + STAMP + r")\s*-->\s*(" + STAMP + r")(?:\s+.*)?$")
+MAX_TIMESTAMP_MS = 1_000_000 * 3_600_000 - 1
 ASS_FORMAT = "Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"
 
 
 def timestamp_ms(value: str) -> int:
     """Parse a subtitle timestamp, rejecting out-of-range minutes/seconds."""
+    if re.fullmatch(r"(?:[0-9]{1,6}:)?[0-9]{2}:[0-9]{2}[,.][0-9]{2,3}", value) is None:
+        raise ValueError("invalid timestamp: " + value[:80])
     parts = value.replace(",", ".").split(":")
     if len(parts) == 2:
         parts.insert(0, "0")
     hours, minutes = int(parts[0]), int(parts[1])
     seconds, fraction = parts[2].split(".")
-    if minutes >= 60 or int(seconds) >= 60 or len(fraction) not in (2, 3):
+    if minutes >= 60 or int(seconds) >= 60:
         raise ValueError("invalid timestamp: " + value)
     return ((hours * 60 + minutes) * 60 + int(seconds)) * 1000 + int(fraction.ljust(3, "0"))
 
 
 def format_timestamp(ms: int, ass: bool = False, vtt: bool = False) -> str:
     """Format a nonnegative time (ASS truncates to centiseconds)."""
+    if ms > MAX_TIMESTAMP_MS:
+        raise ValueError("timestamp exceeds supported six-digit hour range")
     hours, rest = divmod(max(0, ms), 3600000)
     minutes, rest = divmod(rest, 60000)
     seconds, millis = divmod(rest, 1000)
@@ -32,7 +38,13 @@ def format_timestamp(ms: int, ass: bool = False, vtt: bool = False) -> str:
     return f"{hours:02}:{minutes:02}:{seconds:02}{'.' if vtt else ','}{millis:03}"
 
 
+def _check_text_size(text: str) -> None:
+    if len(text) > MAX_INPUT_BYTES or len(text.encode("utf-8")) > MAX_INPUT_BYTES:
+        raise ValueError("subtitle input exceeds size limit")
+
+
 def _blocks(text: str) -> list:
+    _check_text_size(text)
     return re.split(r"\n[ \t]*\n+", text.lstrip("\ufeff").replace("\r\n", "\n").replace("\r", "\n").strip())
 
 
@@ -58,7 +70,7 @@ def _parse_timed(text: str, vtt: bool) -> ParseResult:
         except ValueError:
             result.skipped_count += 1
             continue
-        index = int(lines[0]) if pos and lines[0].isdigit() else len(result.cues) + 1
+        index = int(lines[0]) if pos and re.fullmatch(r"[0-9]{1,9}", lines[0]) else len(result.cues) + 1
         result.cues.append(Cue(index, start, end, lines[pos + 1:]))
     return result
 
@@ -73,8 +85,22 @@ def parse_vtt(text: str) -> ParseResult:
     return _parse_timed(text, True)
 
 
+def _strip_ass_tags(text: str) -> str:
+    """Strip brace overrides in one pass, retaining unmatched literal braces."""
+    parts, position = [], 0
+    while True:
+        start = text.find("{", position)
+        end = text.find("}", start + 1) if start >= 0 else -1
+        if end < 0:
+            parts.append(text[position:])
+            return "".join(parts)
+        parts.append(text[position:start])
+        position = end + 1
+
+
 def parse_ass(text: str) -> ParseResult:
     """Read basic ASS Events; discard styles and override tags."""
+    _check_text_size(text)
     result = ParseResult()
     events = False
     fields = [part.strip().lower() for part in ASS_FORMAT.split(",")]
@@ -91,7 +117,7 @@ def parse_ass(text: str) -> ParseResult:
                 start, end = timestamp_ms(entry["start"].strip()), timestamp_ms(entry["end"].strip())
                 if len(values) != len(fields) or end < start:
                     raise ValueError("invalid Dialogue")
-                content = re.sub(r"\{[^}]*\}", "", entry["text"])
+                content = _strip_ass_tags(entry["text"])
                 content = content.replace(r"\N", "\n").replace(r"\n", "\n").replace(r"\h", " ")
                 result.cues.append(Cue(len(result.cues) + 1, start, end, content.split("\n")))
             except (ValueError, KeyError, IndexError):

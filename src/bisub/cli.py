@@ -78,6 +78,8 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def _check_command(args: argparse.Namespace, cues: list) -> int:
+    if not all(math.isfinite(value * 1000) for value in (args.min_duration, args.max_duration)):
+        raise ValueError("duration limits are too large")
     issues = check(cues, args.max_cps, args.max_line, round(args.min_duration * 1000), round(args.max_duration * 1000))
     result = report(issues)
     if args.json:

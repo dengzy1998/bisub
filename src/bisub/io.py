@@ -7,6 +7,7 @@ from typing import Optional
 
 from .formats import READERS, WRITERS
 from .model import Cue, ParseResult
+from .safeio import atomic_write, read_bytes, read_stream
 
 # Both legacy encodings can decode some of the same bytes. Common subtitle
 # characters break ties; a tie prefers GB18030. No detector is infallible.
@@ -36,16 +37,16 @@ def decode_bytes(data: bytes) -> str:
 def read_text(path: str) -> str:
     """Read a path or stdin, including test/embedded text-only streams."""
     if path != "-":
-        return decode_bytes(Path(path).read_bytes())
+        return decode_bytes(read_bytes(path))
     buffer = getattr(sys.stdin, "buffer", None)
-    return decode_bytes(buffer.read()) if buffer is not None else sys.stdin.read()
+    return decode_bytes(read_stream(buffer)) if buffer is not None else read_stream(sys.stdin)
 
 
 def write_text(path: str, text: str) -> None:
     """Write UTF-8 without BOM, always using LF, to a path or stdout."""
     text = text.replace("\r\n", "\n").replace("\r", "\n")
     if path != "-":
-        Path(path).write_bytes(text.encode("utf-8"))
+        atomic_write(path, text)
     else:
         buffer = getattr(sys.stdout, "buffer", None)
         if buffer is not None:

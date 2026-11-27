@@ -26,11 +26,11 @@ def wrap_line(text: str, max_line: float = DEFAULT_MAX_LINE_UNITS) -> List[str]:
     limit = line_limit(text, max_line)
     if reading_units(text) <= limit:
         return [text]
-    output = []
-    remaining = text
-    while reading_units(remaining) > limit:
-        units, end, boundary = 0.0, 0, 0
-        for index, char in enumerate(remaining):
+    output, start = [], 0
+    while start < len(text):
+        units, end, boundary = 0.0, start, start
+        for index in range(start, len(text)):
+            char = text[index]
             weight = reading_units(char)
             if units + weight > limit:
                 break
@@ -38,11 +38,14 @@ def wrap_line(text: str, max_line: float = DEFAULT_MAX_LINE_UNITS) -> List[str]:
             end = index + 1
             if char.isspace() and units > 0:
                 boundary = index
-        cut = boundary or end
-        output.append(remaining[:cut].rstrip())
-        remaining = remaining[cut:].lstrip()
-    if remaining:
-        output.append(remaining)
+        if end == len(text):
+            output.append(text[start:])
+            break
+        cut = boundary if boundary > start else end
+        output.append(text[start:cut].rstrip())
+        start = cut
+        while start < len(text) and text[start].isspace():
+            start += 1
     return output
 
 
@@ -102,20 +105,38 @@ def merge(primary: List[Cue], secondary: List[Cue], swap: bool = False,
     Ties favor earlier secondary cues. Paired output retains primary timing;
     unpaired cues from either input are retained unless drop_unmatched is set.
     """
-    remaining = sorted(enumerate(secondary), key=lambda item: (item[1].start_ms, item[0]))
-    output = []
+    import heapq
+
+    ordered = sorted(enumerate(secondary), key=lambda item: (item[1].start_ms, item[0]))
+    active, expiry, used = {}, [], set()
+    output, position, work = [], 0, 0
     for cue in sorted(primary, key=lambda c: c.start_ms):
-        overlaps = [max(0, min(cue.end_ms, other.end_ms) - max(cue.start_ms, other.start_ms))
-                    for _, other in remaining]
-        best = max(overlaps, default=0)
-        if best:
-            _, other = remaining.pop(overlaps.index(best))
+        while expiry and expiry[0][0] <= cue.start_ms:
+            _, index = heapq.heappop(expiry)
+            active.pop(index, None)
+        while position < len(ordered) and ordered[position][1].start_ms < cue.end_ms:
+            index, other = ordered[position]
+            position += 1
+            if other.end_ms > cue.start_ms:
+                active[index] = other
+                heapq.heappush(expiry, (other.end_ms, index))
+        best, selected = 0, None
+        for index, other in active.items():
+            work += 1
+            if work > 2_000_000:
+                raise ValueError("merge overlap work limit exceeded; split the input files")
+            overlap = max(0, min(cue.end_ms, other.end_ms) - max(cue.start_ms, other.start_ms))
+            if overlap > best:
+                best, selected = overlap, index
+        if selected is not None:
+            other = active.pop(selected)
+            used.add(selected)
             lines = other.lines + cue.lines if swap else cue.lines + other.lines
             output.append(replace(cue, lines=lines))
         elif not drop_unmatched:
             output.append(cue)
     if not drop_unmatched:
-        output.extend(cue for _, cue in remaining)
+        output.extend(other for index, other in ordered if index not in used)
     return renumber(sorted(output, key=lambda c: c.start_ms))
 
 
