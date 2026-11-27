@@ -125,3 +125,30 @@ def test_timestamp(value, expected):
 def test_format_timestamp():
     assert format_timestamp(3723456) == "01:02:03,456"
     assert format_timestamp(-1) == "00:00:00,000"
+
+
+@pytest.mark.parametrize("millis", range(120))
+def test_millisecond_precision_round_trips_across_fraction_boundary(millis):
+    value = format_timestamp(3_600_000 + millis)
+    assert timestamp_ms(value) == 3_600_000 + millis
+
+
+@pytest.mark.parametrize("identifier", ["WEBVTTcue", "WEBVTT-1", "WEBVTT_1", "WEBVTT中文"])
+def test_vtt_header_prefix_is_a_valid_cue_identifier(identifier):
+    parsed = parse_vtt(f"WEBVTT\n\n{identifier}\n00:01.000 --> 00:02.000\nhello")
+    assert parsed.cues == [Cue(1, 1000, 2000, ["hello"])]
+
+
+def test_vtt_header_word_is_identifier_after_header():
+    assert len(parse_vtt("WEBVTT\n\nWEBVTT\n00:01.000 --> 00:02.000\nhello").cues) == 1
+
+
+@pytest.mark.parametrize("millis", [0, 1, 9, 10, 99, 999, 1000, 59999, 60000, 3599999, 3600000, 3599999999999])
+@pytest.mark.parametrize("writer,parser,precision", [(write_srt, parse_srt, 1), (write_vtt, parse_vtt, 1), (write_ass, parse_ass, 10)])
+def test_writer_timestamp_boundaries(millis, writer, parser, precision):
+    end = min(millis + 99, 3599999999999)
+    result = parser(writer([Cue(7, millis, end, ["中 English"])]))
+    assert result.skipped_count == 0
+    assert len(result.cues) == 1
+    assert (result.cues[0].start_ms, result.cues[0].end_ms) == (millis // precision * precision, end // precision * precision)
+    assert result.cues[0].lines == ["中 English"]

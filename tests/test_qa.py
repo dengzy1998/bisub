@@ -55,3 +55,10 @@ def test_report_json():
 def test_qa_invalid_configuration(kwargs):
     with pytest.raises(ValueError):
         check([], **kwargs)
+
+
+@pytest.mark.parametrize("name", ["min_duration_ms", "max_duration_ms"])
+@pytest.mark.parametrize("value", [float("nan"), float("inf"), -float("inf")])
+def test_nonfinite_duration_thresholds_rejected(name, value):
+    with pytest.raises(ValueError):
+        check([], **{name: value})

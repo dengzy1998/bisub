@@ -50,11 +50,11 @@ def _blocks(text: str) -> list:
 
 def _parse_timed(text: str, vtt: bool) -> ParseResult:
     result = ParseResult()
-    for block in _blocks(text):
+    for block_number, block in enumerate(_blocks(text)):
         lines = block.splitlines()
         if not lines:
             continue
-        if vtt and lines[0].startswith("WEBVTT"):
+        if vtt and block_number == 0 and re.fullmatch(r"WEBVTT(?:[ \t].*)?", lines[0]):
             continue
         if vtt and (re.match(r"^NOTE(?:\s|$)", lines[0]) or lines[0] in ("STYLE", "REGION")):
             continue

@@ -1,3 +1,5 @@
+Latest review: [round 4](ROUND4_REVIEW.md). The round-2 results below are historical.
+
 # Adversarial review — round 2
 
 Date: 2026-11-27. Scope: local file handling, malformed input, size and work

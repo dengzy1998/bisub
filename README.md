@@ -181,9 +181,24 @@ milliseconds and `lines` is a list of strings. Readers return a `ParseResult`
 with `.cues` and `.skipped_count`. Pure transformations return independent cue
 objects and leave their inputs untouched.
 
+## Python API
+
+```python
+from bisub import Cue
+from bisub.formats import parse_srt, write_vtt
+from bisub.operations import shift
+
+parsed = parse_srt("1\n00:00:01,000 --> 00:00:02,000\n你好\n\n")
+output = write_vtt(shift(parsed.cues, 250))
+```
+
+`Cue` uses integer milliseconds and a list of text lines. Parser and writer
+functions live in `bisub.formats`; transformations live in `bisub.operations`.
+QA thresholds must be finite; duration limits satisfy `0 <= minimum <= maximum`.
+
 ## Testing
 
-<!-- TESTS: 394 cases -->
+<!-- TESTS: 561 cases -->
 
 From a checkout, install the test extra and run:
 
@@ -198,7 +213,8 @@ real OpenCC converter as well as the missing-dependency path. It covers weighted
 units, malformed input, legacy encodings, format round trips, timing operations,
 merge pairing, QA severity/JSON, stream IO, CLI subprocess execution, and seeded
 malformed-input fuzz cases. Supplementary CJK ideographs and compatibility
-ideographs count as full reading units.
+ideographs count as full reading units. Boundary coverage includes every
+millisecond value in the first 120 ms of a timestamp second.
 
 ## Roadmap
 
@@ -228,3 +244,8 @@ Long-line wrapping and ASS override stripping use linear scans. Merge uses a
 chronological sweep and stops with an explicit error after two million overlap
 comparisons on adversarially dense inputs. Split large overlapping collections
 into smaller files if that limit is reached.
+
+## Round 4 review
+
+See [ROUND4_REVIEW.md](ROUND4_REVIEW.md) for API findings, dependency audit
+limits, large-input profiling, and verification evidence.

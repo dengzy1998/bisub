@@ -26,7 +26,8 @@ def check(cues: List[Cue], max_cps: float = DEFAULT_CHECK_CPS,
     """Warn on readability/duration; flag empty cues and overlaps as errors."""
     if not math.isfinite(max_cps) or max_cps <= 0 or not math.isfinite(max_line) or max_line < 1:
         raise ValueError("max CPS must be positive and max line length at least 1 (both finite)")
-    if min_duration_ms < 0 or max_duration_ms < min_duration_ms:
+    if (not math.isfinite(min_duration_ms) or not math.isfinite(max_duration_ms)
+            or min_duration_ms < 0 or max_duration_ms < min_duration_ms):
         raise ValueError("duration limits must satisfy 0 <= minimum <= maximum")
     issues = []
     active_end = -1
