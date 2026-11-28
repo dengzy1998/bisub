@@ -298,3 +298,10 @@ from this project root. Fresh profiles are in
 See [ROUND10_REVIEW.md](ROUND10_REVIEW.md) for the review/fix/re-review chains,
 Unicode and generated regression coverage, final suite count, API/dependency
 audit limits, and fresh [performance profiles](tools/round10-benchmark.json).
+
+
+## Round 11 review
+
+See [ROUND11_REVIEW.md](ROUND11_REVIEW.md) for exact QA duration handling,
+Unicode and parser regressions, final test counts, API and dependency audit
+limits, and fresh [performance profiles](tools/round11-benchmark.json).

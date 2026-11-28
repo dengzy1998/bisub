@@ -21,7 +21,8 @@
     "tools/round11-audit.json",
     "tools/round11-benchmark.json",
     "tools/round11-package.json",
-    "tools/round11-validation.json"
+    "tools/round11-validation.json",
+    "SECURITY_REVIEW.md"
   ],
   "test_log": ".pytest-tmp-round11/final.log",
   "review_cycles": {
