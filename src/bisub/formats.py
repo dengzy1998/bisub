@@ -6,7 +6,7 @@ from typing import Iterable
 from .model import Cue, ParseResult
 from .safeio import MAX_INPUT_BYTES
 
-STAMP = r"(?:[0-9]{2,6}:)?[0-9]{2}:[0-9]{2}[,.][0-9]{3}"
+STAMP = r"(?:[0-9]{1,6}:)?[0-9]{2}:[0-9]{2}[,.][0-9]{3}"
 TIMING = re.compile(r"^\s*(" + STAMP + r")\s*-->\s*(" + STAMP + r")(?:\s+.*)?$")
 MAX_TIMESTAMP_MS = 1_000_000 * 3_600_000 - 1
 ASS_FORMAT = "Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"
@@ -108,10 +108,14 @@ def parse_ass(text: str) -> ParseResult:
     result = ParseResult()
     events = False
     fields = [part.strip().lower() for part in ASS_FORMAT.split(",")]
-    for line in text.lstrip("\ufeff").splitlines():
-        line = line.strip()
+    normalized = text.lstrip("\ufeff").replace("\r\n", "\n").replace("\r", "\n")
+    for raw_line in normalized.split("\n"):
+        # Trim only structural whitespace.  Dialogue payloads after the final
+        # comma can legitimately begin or end with spaces or Unicode
+        # separators, and ASS uses \N for intentional line breaks.
+        line = raw_line.lstrip()
         if line.startswith("["):
-            events = line.lower() == "[events]"
+            events = line.strip().lower() == "[events]"
         elif events and line.lower().startswith("format:"):
             fields = [part.strip().lower() for part in line.split(":", 1)[1].split(",")]
         elif events and line.lower().startswith("dialogue:"):

@@ -165,10 +165,12 @@ all text. Constants live together in `src/bisub/units.py`.
   file containing only malformed blocks fails with a friendly error. Empty cues
   are retained for `check`/`fix` to inspect. Output indices are sequential.
 - **WebVTT:** supports `WEBVTT` headers, optional cue identifiers, and timestamps
-  with or without hours. NOTE, STYLE, and REGION blocks are skipped. Cue settings
-  are ignored and not preserved. Output always has a `WEBVTT` header.
+  with or without hours; an optional hour field accepts one to six ASCII digits.
+  NOTE, STYLE, and REGION blocks are skipped. Cue settings are ignored and not
+  preserved. Output always has a `WEBVTT` header.
 - **ASS:** basic conversion only. Reads `[Events]` Dialogue records, strips
   `{...}` override tags, converts `\N`/`\n` to line breaks and `\h` to spaces.
+  CRLF and CR delimit records, and dialogue payload whitespace is preserved.
   Styles, positioning, karaoke, and other typesetting are not preserved.
   Output has Script Info, one Default style, and Events. ASS centiseconds
   truncate sub-centisecond precision; SRT/WebVTT retain milliseconds.
@@ -201,7 +203,7 @@ QA thresholds must be finite; duration limits satisfy `0 <= minimum <= maximum`.
 
 ## Testing
 
-<!-- TESTS: 758 cases -->
+<!-- TESTS: 1079 cases -->
 
 From a checkout, install the test extra and run:
 
@@ -217,7 +219,9 @@ units, malformed input, legacy encodings, format round trips, timing operations,
 merge pairing, QA severity/JSON, stream IO, CLI subprocess execution, and seeded
 malformed-input fuzz cases. Supplementary CJK ideographs and compatibility
 ideographs count as full reading units. Boundary coverage includes every
-millisecond value in the first 120 ms of a timestamp second.
+millisecond value in the first 120 ms of a timestamp second. Round-6 cases add
+one-digit-hour timestamps and ASS dialogue whitespace/Unicode separator
+coverage.
 
 ## Roadmap
 
