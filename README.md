@@ -60,7 +60,8 @@ bisub convert input.ass output.srt
 ```
 
 Shift cues forward or backward; times clamp to zero, and cues ending before zero
-are dropped:
+are dropped. Decimal offsets are rounded exactly to integer milliseconds,
+using half-even rounding at an exact half millisecond:
 
 ```sh
 bisub shift input.srt --by 1.5s -o delayed.srt
@@ -203,7 +204,7 @@ QA thresholds must be finite; duration limits satisfy `0 <= minimum <= maximum`.
 
 ## Testing
 
-<!-- TESTS: 1887 cases -->
+<!-- TESTS: 3251 cases -->
 
 From a checkout, install the test extra and run:
 
@@ -289,3 +290,9 @@ probes, API stability, performance profiles, dependency-audit limits and
 final test results. Run tests with `--basetemp="$PWD/.pytest-tmp-round9/full"`
 from this project root. Fresh profiles are in
 [tools/round9-benchmark.json](tools/round9-benchmark.json).
+
+## Round 10 review
+
+See [ROUND10_REVIEW.md](ROUND10_REVIEW.md) for the review/fix/re-review chains,
+Unicode and generated regression coverage, final suite count, API/dependency
+audit limits, and fresh [performance profiles](tools/round10-benchmark.json).
