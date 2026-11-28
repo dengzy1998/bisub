@@ -203,7 +203,7 @@ QA thresholds must be finite; duration limits satisfy `0 <= minimum <= maximum`.
 
 ## Testing
 
-<!-- TESTS: 1079 cases -->
+<!-- TESTS: 1437 cases -->
 
 From a checkout, install the test extra and run:
 
@@ -221,7 +221,8 @@ malformed-input fuzz cases. Supplementary CJK ideographs and compatibility
 ideographs count as full reading units. Boundary coverage includes every
 millisecond value in the first 120 ms of a timestamp second. Round-6 cases add
 one-digit-hour timestamps and ASS dialogue whitespace/Unicode separator
-coverage.
+coverage. Round-7 cases add generated Unicode round trips, wrapping, merge and
+timestamp-hour boundary probes.
 
 ## Roadmap
 
@@ -264,3 +265,11 @@ review and performance results. Run `python tools/benchmark.py` from a checkout
 to emit JSON with three timing samples, their median, a separate cProfile run,
 and a separate tracemalloc peak. Timing is descriptive, with no machine-specific
 pass/fail threshold. Python allocation peaks exclude native codec memory.
+Round-7 measurements are saved in
+[tools/round7-benchmark.json](tools/round7-benchmark.json).
+
+## Round 7 review
+
+See [ROUND7_REVIEW.md](ROUND7_REVIEW.md) for generated Unicode/operation probes,
+API compatibility, performance profiling, dependency review and final test
+results.
