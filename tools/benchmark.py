@@ -1,4 +1,4 @@
-"""Repeatable round-5 workload benchmark; run from any directory.
+"""Repeatable workload benchmark; run from any directory.
 
 Timing: median of three unprofiled runs after a warmup. Profile and Python
 allocation peak are separate runs. No wall-time assertions or network calls.

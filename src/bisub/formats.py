@@ -60,7 +60,7 @@ def _parse_timed(text: str, vtt: bool) -> ParseResult:
             continue
         if vtt and block_number == 0 and re.fullmatch(r"WEBVTT(?:[ \t].*)?", lines[0]):
             continue
-        if vtt and (re.match(r"^NOTE(?:\s|$)", lines[0]) or lines[0] in ("STYLE", "REGION")):
+        if vtt and (re.match(r"^NOTE(?:[ \t]|$)", lines[0]) or lines[0] in ("STYLE", "REGION")):
             continue
         pos = 0 if "-->" in lines[0] else 1
         match = TIMING.match(lines[pos]) if pos < len(lines) else None

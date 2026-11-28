@@ -203,7 +203,7 @@ QA thresholds must be finite; duration limits satisfy `0 <= minimum <= maximum`.
 
 ## Testing
 
-<!-- TESTS: 1437 cases -->
+<!-- TESTS: 1887 cases -->
 
 From a checkout, install the test extra and run:
 
@@ -273,3 +273,11 @@ Round-7 measurements are saved in
 See [ROUND7_REVIEW.md](ROUND7_REVIEW.md) for generated Unicode/operation probes,
 API compatibility, performance profiling, dependency review and final test
 results.
+
+## Round 8 review
+
+See [ROUND8_REVIEW.md](ROUND8_REVIEW.md) for Unicode 17 reading-unit and
+WebVTT identifier fixes, generated differential checks, API stability,
+profiling and dependency review.
+The recorded round-8 profiles are in
+[tools/round8-benchmark.json](tools/round8-benchmark.json).
