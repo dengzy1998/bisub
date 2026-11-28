@@ -1,0 +1,75 @@
+{
+  "date": "2026-11-28",
+  "projects": [
+    {
+      "project": "bisub",
+      "baseline": "c044ea4",
+      "unchanged_contract_members": 43,
+      "remote": "https://github.com/dengzy1998/bisub.git"
+    }
+  ],
+  "installed": {
+    "fonttools": "4.69.1",
+    "Brotli": "1.2.1",
+    "Markdown": "3.11.4",
+    "opencc-python-reimplemented": "0.1.7",
+    "pytest": "9.2.0"
+  },
+  "network": [
+    {
+      "source": "pypi:fonttools",
+      "url": "https://pypi.org/pypi/fonttools/json",
+      "error": "<urlopen error [Errno 1] Operation not permitted>"
+    },
+    {
+      "source": "pypi:Brotli",
+      "url": "https://pypi.org/pypi/Brotli/json",
+      "error": "<urlopen error [Errno 1] Operation not permitted>"
+    },
+    {
+      "source": "pypi:Markdown",
+      "url": "https://pypi.org/pypi/Markdown/json",
+      "error": "<urlopen error [Errno 1] Operation not permitted>"
+    },
+    {
+      "source": "pypi:opencc-python-reimplemented",
+      "url": "https://pypi.org/pypi/opencc-python-reimplemented/json",
+      "error": "<urlopen error [Errno 1] Operation not permitted>"
+    },
+    {
+      "source": "pypi:pytest",
+      "url": "https://pypi.org/pypi/pytest/json",
+      "error": "<urlopen error [Errno 1] Operation not permitted>"
+    },
+    {
+      "source": "public:bisub",
+      "url": "https://api.github.com/repos/dengzy1998/bisub",
+      "error": "<urlopen error [Errno 1] Operation not permitted>"
+    },
+    {
+      "source": "advisories:fonttools/fonttools",
+      "url": "https://api.github.com/repos/fonttools/fonttools/security-advisories",
+      "error": "<urlopen error [Errno 1] Operation not permitted>"
+    },
+    {
+      "source": "advisories:google/brotli",
+      "url": "https://api.github.com/repos/google/brotli/security-advisories",
+      "error": "<urlopen error [Errno 1] Operation not permitted>"
+    },
+    {
+      "source": "advisories:Python-Markdown/markdown",
+      "url": "https://api.github.com/repos/Python-Markdown/markdown/security-advisories",
+      "error": "<urlopen error [Errno 1] Operation not permitted>"
+    },
+    {
+      "source": "advisories:yichen0831/opencc-python",
+      "url": "https://api.github.com/repos/yichen0831/opencc-python/security-advisories",
+      "error": "<urlopen error [Errno 1] Operation not permitted>"
+    }
+  ],
+  "pip_check": {
+    "exit_code": 0,
+    "stdout": "No broken requirements found.\n",
+    "stderr": ""
+  }
+}

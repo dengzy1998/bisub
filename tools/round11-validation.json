@@ -1,0 +1,34 @@
+{
+  "project": "bisub",
+  "date": "2026-11-28",
+  "backlog_item": 150,
+  "round": 11,
+  "baseline": 3251,
+  "passed": 4318,
+  "added": 1067,
+  "growth_percent": 32.82,
+  "seconds": 40.39,
+  "unchanged_api_members": 43,
+  "performance_workloads": 6,
+  "findings": [
+    "Exact nonnegative CLI QA durations, including zero; preserve near-tie precision independently of Decimal context; handle extreme exponents without Decimal traceback."
+  ],
+  "files": [
+    "README.md",
+    "ROUND11_REVIEW.md",
+    "src/bisub/cli.py",
+    "tests/test_round11.py",
+    "tools/round11-audit.json",
+    "tools/round11-benchmark.json",
+    "tools/round11-package.json",
+    "tools/round11-validation.json"
+  ],
+  "test_log": ".pytest-tmp-round11/final.log",
+  "review_cycles": {
+    "fuzzing": 8,
+    "unicode": 7,
+    "api_stability": 7,
+    "performance_profiling": 7,
+    "dependency_update_audit": 6
+  }
+}

@@ -5,7 +5,7 @@ import json
 import math
 import re
 import sys
-from decimal import Decimal, localcontext
+from decimal import Decimal, InvalidOperation, localcontext
 from typing import List, Optional
 
 from . import __version__, operations
@@ -35,6 +35,17 @@ def _positive(value: str) -> float:
     number = float(value)
     if not math.isfinite(number) or number <= 0:
         raise argparse.ArgumentTypeError("must be a finite positive number")
+    return number
+
+
+def _duration(value: str) -> Decimal:
+    """Parse a nonnegative duration in seconds without binary-float loss."""
+    try:
+        number = Decimal(value)
+    except (InvalidOperation, ValueError) as exc:
+        raise argparse.ArgumentTypeError("duration must be a finite nonnegative number") from exc
+    if not number.is_finite() or number < 0:
+        raise argparse.ArgumentTypeError("duration must be a finite nonnegative number")
     return number
 
 
@@ -78,15 +89,22 @@ def build_parser() -> argparse.ArgumentParser:
         if name == "check":
             sub.add_argument("--json", action="store_true", help="emit a machine-readable JSON report")
             sub.add_argument("--strict", action="store_true", help="exit 1 on warnings as well as errors")
-            sub.add_argument("--min-duration", type=_positive, default=DEFAULT_MIN_DURATION_MS / 1000, help="minimum duration in seconds (default: .5)")
-            sub.add_argument("--max-duration", type=_positive, default=DEFAULT_MAX_DURATION_MS / 1000, help="maximum duration in seconds (default: 7)")
+            sub.add_argument("--min-duration", type=_duration, default=Decimal("0.5"), help="minimum duration in seconds (default: .5)")
+            sub.add_argument("--max-duration", type=_duration, default=Decimal("7"), help="maximum duration in seconds (default: 7)")
     return parser
 
 
 def _check_command(args: argparse.Namespace, cues: list) -> int:
-    if not all(math.isfinite(value * 1000) for value in (args.min_duration, args.max_duration)):
-        raise ValueError("duration limits are too large")
-    issues = check(cues, args.max_cps, args.max_line, round(args.min_duration * 1000), round(args.max_duration * 1000))
+    durations = []
+    for value in (args.min_duration, args.max_duration):
+        if not value.is_finite() or not math.isfinite(float(value) * 1000):
+            raise ValueError("duration limits are too large")
+        # Shift the exact Decimal tuple: multiplication would round to the
+        # caller's context and may overflow on an extreme exponent.
+        sign, digits, exponent = value.as_tuple()
+        durations.append(0 if value < Decimal("0.0005") else
+                         round(Decimal((sign, digits, exponent + 3))))
+    issues = check(cues, args.max_cps, args.max_line, *durations)
     result = report(issues)
     if args.json:
         output = json.dumps(result, ensure_ascii=False, indent=2) + "\n"

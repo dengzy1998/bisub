@@ -201,6 +201,8 @@ SRT/WebVTT preserve leading and trailing spaces in cue text, including the
 last cue. CR/LF delimit container lines; other Unicode/control line separators
 remain literal cue text. Blank container separators are not cue text.
 QA thresholds must be finite; duration limits satisfy `0 <= minimum <= maximum`.
+CLI duration limits accept zero and use exact decimal seconds with half-even
+millisecond rounding, including values immediately beside rounding boundaries.
 
 ## Testing
 
