@@ -209,7 +209,7 @@ From a checkout, install the test extra and run:
 
 ```sh
 python -m pip install -e '.[test,zhconv]'
-pytest
+pytest --basetemp="$PWD/.pytest-tmp"
 ```
 
 `tests/conftest.py` adds `src` to the import path, so an editable install is not
