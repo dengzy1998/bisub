@@ -30,12 +30,12 @@ def check(cues: List[Cue], max_cps: float = DEFAULT_CHECK_CPS,
             or min_duration_ms < 0 or max_duration_ms < min_duration_ms):
         raise ValueError("duration limits must satisfy 0 <= minimum <= maximum")
     issues = []
-    active_end = -1
+    active_end = None
     for cue in sorted(cues, key=lambda c: c.start_ms):
         duration = cue.end_ms - cue.start_ms
         rules = [
             (not any(line.strip() for line in cue.lines), "empty", "error", "empty cue"),
-            (cue.start_ms < active_end, "overlap", "error", "overlaps a previous cue"),
+            (active_end is not None and cue.start_ms < active_end, "overlap", "error", "overlaps a previous cue"),
             (cue.start_ms < 0 or duration <= 0, "invalid_timing", "error", "invalid cue timing"),
             (cps(cue.lines, duration) > max_cps, "cps", "warning", f"reading speed exceeds {max_cps:g} units/s"),
             (any(reading_units(line) > line_limit(line, max_line) for line in cue.lines),
@@ -44,7 +44,7 @@ def check(cues: List[Cue], max_cps: float = DEFAULT_CHECK_CPS,
             (duration > max_duration_ms, "duration_long", "warning", f"duration above {max_duration_ms} ms"),
         ]
         issues.extend(Issue(cue.index, code, severity, message) for fires, code, severity, message in rules if fires)
-        active_end = max(active_end, cue.end_ms)
+        active_end = cue.end_ms if active_end is None else max(active_end, cue.end_ms)
     return issues
 
 

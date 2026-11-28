@@ -25,10 +25,15 @@ def read_bytes(path, limit=MAX_INPUT_BYTES):
 
 def read_stream(stream, limit=MAX_INPUT_BYTES):
     """Bound binary or embedded text-only stdin, including encoded size."""
-    data = stream.read(limit + 1)
-    if len(data) > limit or (isinstance(data, str) and len(data.encode("utf-8")) > limit):
-        raise ValueError("input exceeds size limit")
-    return data
+    parts, total = [], 0
+    while True:
+        part = stream.read(min(64 * 1024, limit - total + 1))
+        if not part:
+            return part.join(parts)
+        total += len(part.encode("utf-8")) if isinstance(part, str) else len(part)
+        if total > limit:
+            raise ValueError("input exceeds size limit")
+        parts.append(part)
 
 
 def atomic_write(path, text):

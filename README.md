@@ -281,3 +281,11 @@ WebVTT identifier fixes, generated differential checks, API stability,
 profiling and dependency review.
 The recorded round-8 profiles are in
 [tools/round8-benchmark.json](tools/round8-benchmark.json).
+
+## Round 9 review
+
+See [ROUND9_REVIEW.md](ROUND9_REVIEW.md) for fresh parser/stream and Unicode
+probes, API stability, performance profiles, dependency-audit limits and
+final test results. Run tests with `--basetemp="$PWD/.pytest-tmp-round9/full"`
+from this project root. Fresh profiles are in
+[tools/round9-benchmark.json](tools/round9-benchmark.json).
