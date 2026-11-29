@@ -1,0 +1,64 @@
+{
+  "backlog_item": 161,
+  "date": "2026-11-29",
+  "baseline_commit": "d08b34bb156f2c952294155ef20725a03de5cbbc",
+  "baseline_passed": 4318,
+  "baseline_seconds": 26.93,
+  "new_regressions": 83,
+  "new_regressions_before_fix": {
+    "failed": 12,
+    "passed": 71
+  },
+  "new_regressions_after_fix": {
+    "passed": 83
+  },
+  "full_suite": {
+    "passed": 4401,
+    "seconds": 35.45,
+    "failed": 0,
+    "skipped": 0
+  },
+  "fixtures": 6,
+  "unchanged_public_contract_members": 43,
+  "readme": {
+    "shell_usage_examples": 16,
+    "python_examples": 1,
+    "command_help_checks": 7,
+    "output_sha256": {
+      "bilingual.srt": "dcce84be7a5ef0c512f2db263edd2b6103d2a2fc9d0ec53a8d8a3109a6194cd2",
+      "compact.srt": "dcce84be7a5ef0c512f2db263edd2b6103d2a2fc9d0ec53a8d8a3109a6194cd2",
+      "delayed.srt": "d2862e3d1bd92644825f715eef91ae3e411b9407763cff600b096903aafe670b",
+      "earlier.srt": "9c089a82087ddcaad6f1e3009c7c81c73f18a5e1239d814a4c1fb34e602c3fd7",
+      "en.srt": "f9f2d814128b5804fdf91ee6489b83875a26e289dc6274ea0b9de2768c85408f",
+      "english-first.srt": "33abc37914809a2be2ac9e6f8758e3c5f94f39875578ad0d61f55698cd5db61c",
+      "fixed.srt": "dcce84be7a5ef0c512f2db263edd2b6103d2a2fc9d0ec53a8d8a3109a6194cd2",
+      "input.ass": "1464a1dffb844c22e749dc2faeda9040473564de9071f89982cd8503b92151f7",
+      "input.srt": "dcce84be7a5ef0c512f2db263edd2b6103d2a2fc9d0ec53a8d8a3109a6194cd2",
+      "input.vtt": "901ddbc73fc0c669bf9237cefa1e277b8b8963bae808ed00b37a20bfcc0ffcbd",
+      "output.srt": "dcce84be7a5ef0c512f2db263edd2b6103d2a2fc9d0ec53a8d8a3109a6194cd2",
+      "output.vtt": "901ddbc73fc0c669bf9237cefa1e277b8b8963bae808ed00b37a20bfcc0ffcbd",
+      "readable.srt": "dcce84be7a5ef0c512f2db263edd2b6103d2a2fc9d0ec53a8d8a3109a6194cd2",
+      "shifted.vtt": "381afd33f296ba88deff8e3d5f69337c4219d9f7beb38c630ad9c66171022e45",
+      "simplified.srt": "dcce84be7a5ef0c512f2db263edd2b6103d2a2fc9d0ec53a8d8a3109a6194cd2",
+      "traditional.srt": "dcce84be7a5ef0c512f2db263edd2b6103d2a2fc9d0ec53a8d8a3109a6194cd2",
+      "zh.srt": "7437accc2d50fc86cab9145222af1e9a51b2dbd31374356358aefd5a8321ee96"
+    },
+    "scope": "offline installed checkout; installation/network and pytest blocks excluded"
+  },
+  "offline_wheel_build_and_install": "passed",
+  "pip_check": "passed",
+  "secret_scan": {
+    "findings": 0,
+    "scope": "all reachable Git blobs and nonignored candidate files",
+    "rules": "existing reviewed credential patterns and high entropy; no new exceptions"
+  },
+  "python": "3.12.3",
+  "pytest_basetemp": "project-local explicit paths only",
+  "publication": {
+    "status": "blocked_by_read_only_git_metadata",
+    "stage": "git add",
+    "error": "Unable to create .git/index.lock: Read-only file system",
+    "commit_created": false,
+    "push_attempts": 0
+  }
+}
