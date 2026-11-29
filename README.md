@@ -172,6 +172,8 @@ all text. Constants live together in `src/bisub/units.py`.
 - **ASS:** basic conversion only. Reads `[Events]` Dialogue records, strips
   `{...}` override tags, converts `\N`/`\n` to line breaks and `\h` to spaces.
   CRLF and CR delimit records, and dialogue payload whitespace is preserved.
+  Custom `Format` fields must be unique, nonempty, and include Start, End,
+  and Text; Dialogue records under a malformed schema are counted as skipped.
   Styles, positioning, karaoke, and other typesetting are not preserved.
   Output has Script Info, one Default style, and Events. ASS centiseconds
   truncate sub-centisecond precision; SRT/WebVTT retain milliseconds.
@@ -206,7 +208,7 @@ millisecond rounding, including values immediately beside rounding boundaries.
 
 ## Testing
 
-<!-- TESTS: 3251 cases -->
+<!-- TESTS: 4401 cases -->
 
 From a checkout, install the test extra and run:
 
@@ -226,6 +228,11 @@ millisecond value in the first 120 ms of a timestamp second. Round-6 cases add
 one-digit-hour timestamps and ASS dialogue whitespace/Unicode separator
 coverage. Round-7 cases add generated Unicode round trips, wrapping, merge and
 timestamp-hour boundary probes.
+
+After installing the checkout with OpenCC, run `python tools/verify_readme.py`
+to execute the README CLI and Python usage examples offline, with scratch files
+under a project-local directory. Installation and pytest commands are verified
+separately rather than executed by that helper.
 
 ## Roadmap
 
@@ -305,3 +312,9 @@ audit limits, and fresh [performance profiles](tools/round10-benchmark.json).
 See [ROUND11_REVIEW.md](ROUND11_REVIEW.md) for exact QA duration handling,
 Unicode and parser regressions, final test counts, API and dependency audit
 limits, and fresh [performance profiles](tools/round11-benchmark.json).
+
+## Multilingual maintenance review
+
+See [REVIEW-BISUB-20261129.md](REVIEW-BISUB-20261129.md) for backlog item 161:
+encoding fixtures, multilingual and malformed-structure regressions,
+before/after compatibility, README verification, and release gates.

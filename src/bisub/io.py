@@ -69,10 +69,16 @@ def read_subtitles(path: str, fmt: Optional[str] = None) -> ParseResult:
     selected = infer_format(path, fmt, "srt")
     text = read_text(path)
     result = READERS[selected](text)
-    empty_container = ((selected == "vtt" and text.lstrip("\ufeff").startswith("WEBVTT"))
-                       or (selected == "ass" and "[events]" in text.lower()))
-    if text.strip() and not result.cues and (result.skipped_count or not empty_container):
-        raise ValueError(f"no valid {selected.upper()} cues found in {path!r}")
+    if not result.cues:
+        # Match the readers' structural markers, not arbitrary mentions of an
+        # Events section inside comments or metadata. Normalize as readers do.
+        normalized = text.lstrip("\ufeff").replace("\r\n", "\n").replace("\r", "\n")
+        first_line = normalized.lstrip().split("\n", 1)[0]
+        empty_container = ((selected == "vtt" and re.fullmatch(r"WEBVTT(?:[ \t].*)?", first_line))
+                           or (selected == "ass" and any(line.strip().lower() == "[events]"
+                                                         for line in normalized.split("\n"))))
+        if normalized.strip() and (result.skipped_count or not empty_container):
+            raise ValueError(f"no valid {selected.upper()} cues found in {path!r}")
     if result.skipped_count:
         print(f"bisub: skipped {result.skipped_count} malformed block(s) in {path!r}", file=sys.stderr)
     return result

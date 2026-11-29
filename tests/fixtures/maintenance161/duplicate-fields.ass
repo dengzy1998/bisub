@@ -1,0 +1,5 @@
+[Events]
+Format: Start, End, Text, Text
+Dialogue: 0:00:01.00,0:00:02.00,你好,discarded
+Format: Start, End, Text
+Dialogue: 0:00:02.00,0:00:03.00,日本語, العربية

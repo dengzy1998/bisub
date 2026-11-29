@@ -108,6 +108,7 @@ def parse_ass(text: str) -> ParseResult:
     result = ParseResult()
     events = False
     fields = [part.strip().lower() for part in ASS_FORMAT.split(",")]
+    valid_fields = True
     normalized = text.lstrip("\ufeff").replace("\r\n", "\n").replace("\r", "\n")
     for raw_line in normalized.split("\n"):
         # Trim only structural whitespace.  Dialogue payloads after the final
@@ -118,8 +119,14 @@ def parse_ass(text: str) -> ParseResult:
             events = line.strip().lower() == "[events]"
         elif events and line.lower().startswith("format:"):
             fields = [part.strip().lower() for part in line.split(":", 1)[1].split(",")]
+            # Duplicate names would silently overwrite earlier values in the
+            # Dialogue dictionary, losing text or changing cue timestamps.
+            valid_fields = (all(fields) and len(fields) == len(set(fields))
+                            and {"start", "end", "text"}.issubset(fields))
         elif events and line.lower().startswith("dialogue:"):
             try:
+                if not valid_fields:
+                    raise ValueError("invalid Events Format")
                 values = line.split(":", 1)[1].split(",", len(fields) - 1)
                 entry = dict(zip(fields, values))
                 start, end = timestamp_ms(entry["start"].strip()), timestamp_ms(entry["end"].strip())
