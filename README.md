@@ -254,9 +254,11 @@ Malformed cue identifiers fall back to sequential numbering.
 
 Outputs use a private temporary file beside the destination and atomic
 replacement. Existing output symlinks and nonregular files are rejected;
-replacing a hardlink leaves its other names unchanged. In-place conversion is
-supported. Use output directories whose ownership and parent paths you trust;
-this CLI is not a sandbox for hostile concurrent directory renames.
+replacing an existing regular file retains its ordinary read/write/execute
+permissions, while special privilege bits are cleared. Replacing a hardlink
+leaves its other names unchanged. In-place conversion is supported. Use output
+directories whose ownership and parent paths you trust; this CLI is not a
+sandbox for hostile concurrent directory renames.
 
 Long-line wrapping and ASS override stripping use linear scans. Merge uses a
 chronological sweep and stops with an explicit error after two million overlap
@@ -318,3 +320,9 @@ limits, and fresh [performance profiles](tools/round11-benchmark.json).
 See [REVIEW-BISUB-20261129.md](REVIEW-BISUB-20261129.md) for backlog item 161:
 encoding fixtures, multilingual and malformed-structure regressions,
 before/after compatibility, README verification, and release gates.
+
+## Round 12 review
+
+See [ROUND12_REVIEW.md](ROUND12_REVIEW.md) for atomic-output permission
+preservation, exhaustive mode coverage, final test counts, and publication
+gates.

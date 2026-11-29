@@ -1,0 +1,18 @@
+{
+  "round": 12,
+  "review_focus": "atomic output permission preservation",
+  "baseline_tests": 4401,
+  "added_tests": 1540,
+  "growth_percent": 34.99,
+  "final_tests": 5941,
+  "full_suite": "passed, no failures/errors/skips",
+  "pip_check": "passed",
+  "diff_check": "passed",
+  "regression": "replacing an existing mode-0640 output previously produced mode 0600",
+  "new_cases": {
+    "permission_payload_combinations": 1536,
+    "special_permission_bits": 3,
+    "cli_conversion": 1
+  },
+  "test_log": ".pytest-tmp-round12/full"
+}
