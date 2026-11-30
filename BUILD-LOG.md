@@ -6,7 +6,7 @@
 - Fresh review, fixes, test coverage, profiles, README checks and limitations:
   [REVIEW-ROUND14.md](REVIEW-ROUND14.md).
 - Inherited round-13 source/tests/evidence retained; signatures unchanged and `pip check` clean.
-- Publication: pending: final scan and local commits before conditional retry. Final secret scan covers candidate trees and reachable history.
+- Publication: failed. Final secret scan covers candidate trees and reachable history.
 
 ## 2026-11-30 — backlog item 239, OSS trio round 13
 

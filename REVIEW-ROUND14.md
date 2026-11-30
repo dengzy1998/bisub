@@ -94,5 +94,6 @@ blobs, including inherited uncommitted changes. See the final
 hashes, never matched secret values. Pattern scanning is not proof of every
 possible secret's absence. `git diff --check` is required before each commit.
 
-Push has not been attempted yet; all work is local. A retry is conditional on
-all three fresh full suites passing and the final candidate/history scan being clean.
+Push retry to the existing public origin `https://github.com/dengzy1998/bisub.git`: **failed**.
+Exit code: 128. fatal: unable to access 'https://github.com/dengzy1998/bisub.git/': Failed to connect to hatch-egress-proxy port 3128 after 2 ms: Couldn't connect to server
+No other repository or remote was created or targeted.
