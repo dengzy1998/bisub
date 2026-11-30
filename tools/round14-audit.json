@@ -1,0 +1,88 @@
+{
+  "date": "2026-11-30",
+  "scope": "Fresh local API/installed-dependency audit; attempted public release reads were blocked; no installs or dependency changes",
+  "baseline": "exact round-13 working source saved before production edits",
+  "baseline_head": "31d174f79c2945bcc3e9651e39830ac0bbb2dbcd",
+  "api": {
+    "unchanged_public_classes_callables_and_annotated_fields": 46,
+    "removed": [],
+    "changed": [],
+    "added": []
+  },
+  "installed_shared_venv": {
+    "pytest": "9.2.0",
+    "fonttools": "4.69.1",
+    "Brotli": "1.2.1",
+    "Markdown": "3.11.4",
+    "opencc-python-reimplemented": "0.1.7",
+    "pip": "26.3",
+    "setuptools": null,
+    "packaging": "26.4"
+  },
+  "pip_check": {
+    "exit_code": 0,
+    "output": "No broken requirements found."
+  },
+  "round13_version_comparison": {
+    "pytest": {
+      "round13": "9.2.0",
+      "round14": "9.2.0",
+      "unchanged": true
+    },
+    "fonttools": {
+      "round13": "4.69.1",
+      "round14": "4.69.1",
+      "unchanged": true
+    },
+    "Brotli": {
+      "round13": "1.2.1",
+      "round14": "1.2.1",
+      "unchanged": true
+    },
+    "Markdown": {
+      "round13": "3.11.4",
+      "round14": "3.11.4",
+      "unchanged": true
+    },
+    "opencc-python-reimplemented": {
+      "round13": "0.1.7",
+      "round14": "0.1.7",
+      "unchanged": true
+    }
+  },
+  "dependency_decision": "No offline evidence warrants a dependency change. Existing declared minimums retained. Current upstream release/advisory status was not checked; round-13 evidence is historical, not a fresh online audit.",
+  "missing_build_tool": "setuptools is absent from the shared test venv; isolated package builds were not performed",
+  "session": "round 14 resume #3",
+  "fresh_public_reads": {
+    "bisub": {
+      "url": "https://api.github.com/repos/dengzy1998/bisub",
+      "ok": false,
+      "error_type": "URLError",
+      "error": "<urlopen error [Errno 1] Operation not permitted>"
+    },
+    "pypi:fonttools": {
+      "url": "https://pypi.org/pypi/fonttools/json",
+      "ok": false,
+      "error_type": "URLError",
+      "error": "<urlopen error [Errno 1] Operation not permitted>"
+    },
+    "pypi:Brotli": {
+      "url": "https://pypi.org/pypi/Brotli/json",
+      "ok": false,
+      "error_type": "URLError",
+      "error": "<urlopen error [Errno 1] Operation not permitted>"
+    },
+    "pypi:Markdown": {
+      "url": "https://pypi.org/pypi/Markdown/json",
+      "ok": false,
+      "error_type": "URLError",
+      "error": "<urlopen error [Errno 1] Operation not permitted>"
+    },
+    "pypi:pytest": {
+      "url": "https://pypi.org/pypi/pytest/json",
+      "ok": false,
+      "error_type": "URLError",
+      "error": "<urlopen error [Errno 1] Operation not permitted>"
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "date": "2026-11-30",
+  "projects": [
+    {
+      "project": "bisub",
+      "baseline": "31d174f",
+      "unchanged_public_members": 43
+    },
+    {
+      "project": "cnfont",
+      "baseline": "a696162",
+      "unchanged_public_members": 25
+    },
+    {
+      "project": "md2gzh",
+      "baseline": "13c71c2",
+      "unchanged_public_members": 26
+    }
+  ],
+  "installed": {
+    "pytest": "9.2.0",
+    "fonttools": "4.69.1",
+    "Brotli": "1.2.1",
+    "Markdown": "3.11.4",
+    "opencc-python-reimplemented": "0.1.7"
+  },
+  "pypi_checks": [
+    {
+      "package": "pytest",
+      "error": "URLError: <urlopen error [Errno 1] Operation not permitted>"
+    },
+    {
+      "package": "fonttools",
+      "error": "URLError: <urlopen error [Errno 1] Operation not permitted>"
+    },
+    {
+      "package": "Brotli",
+      "error": "URLError: <urlopen error [Errno 1] Operation not permitted>"
+    },
+    {
+      "package": "Markdown",
+      "error": "URLError: <urlopen error [Errno 1] Operation not permitted>"
+    },
+    {
+      "package": "opencc-python-reimplemented",
+      "error": "URLError: <urlopen error [Errno 1] Operation not permitted>"
+    }
+  ],
+  "pip_check": "passed in each project venv",
+  "direct_api_attempts": "Denied by environment (Operation not permitted); official PyPI pages and GitHub advisory/maintainer pages were reviewed via public search.",
+  "package_review": {
+    "pytest": {
+      "installed": "9.2.0",
+      "observed_latest": "9.2.0",
+      "pypi": "https://pypi.org/project/pytest/",
+      "advisory": "https://github.com/advisories/GHSA-6w46-j5rx-g56g",
+      "affected": "<9.0.3",
+      "fixed": "9.0.3",
+      "status": "installed version is patched"
+    },
+    "fonttools": {
+      "installed": "4.69.1",
+      "observed_latest": "4.69.1",
+      "pypi": "https://pypi.org/project/fonttools/",
+      "advisories": [
+        {
+          "url": "https://github.com/advisories/GHSA-6673-4983-2vx5",
+          "affected": ">=4.28.2,<4.43.0",
+          "fixed": ">=4.43.0"
+        },
+        {
+          "url": "https://github.com/advisories/GHSA-768j-98cg-p3fv",
+          "affected": ">=4.33.0,<4.60.2",
+          "fixed": ">=4.60.2"
+        }
+      ],
+      "status": "installed version is outside affected ranges"
+    },
+    "Brotli": {
+      "installed": "1.2.1",
+      "observed_latest": "1.2.1",
+      "pypi": "https://pypi.org/project/Brotli/",
+      "advisory": "https://github.com/advisories/GHSA-9v8h-qqgm-4m35",
+      "affected": ">=1.0.3,<1.2.1",
+      "fixed": "1.2.1",
+      "status": "installed version is patched"
+    },
+    "Markdown": {
+      "installed": "3.11.4",
+      "observed_latest": "3.11.4",
+      "pypi": "https://pypi.org/project/Markdown/",
+      "advisory": "https://github.com/advisories/GHSA-5wmx-573v-2qwq",
+      "affected": "<3.8.1",
+      "fixed": "3.8.1",
+      "status": "installed version is patched"
+    },
+    "opencc-python-reimplemented": {
+      "installed": "0.1.7",
+      "observed_latest": "0.1.7",
+      "pypi": "https://pypi.org/project/opencc-python-reimplemented/",
+      "maintainer_advisories": "https://github.com/yichen0831/opencc-python/security/advisories",
+      "status": "maintainer page shows no published advisories"
+    }
+  },
+  "update_decision": "No dependency or floor change warranted: installed versions match the observed latest releases and satisfy applicable published fixed-version boundaries."
+}

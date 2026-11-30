@@ -17,10 +17,18 @@ def read_bytes(path, limit=MAX_INPUT_BYTES):
             raise ValueError("input must be a regular file")
         if info.st_size > limit:
             raise ValueError("input exceeds size limit")
-        data = stream.read(limit + 1)
-        if len(data) > limit:
-            raise ValueError("input exceeds size limit")
-        return data
+        # File.read(n) reserves space for n even when EOF is much earlier.
+        # Bound every allocation and still detect growth after fstat.
+        parts, total = [], 0
+        while total <= limit:
+            part = stream.read(min(64 * 1024, limit - total + 1))
+            if not part:
+                return b"".join(parts)
+            total += len(part)
+            if total > limit:
+                raise ValueError("input exceeds size limit")
+            parts.append(part)
+        raise ValueError("input exceeds size limit")
 
 
 def read_stream(stream, limit=MAX_INPUT_BYTES):

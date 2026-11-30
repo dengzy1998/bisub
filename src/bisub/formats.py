@@ -46,7 +46,9 @@ def _check_text_size(text: str) -> None:
 def _blocks(text: str) -> list:
     _check_text_size(text)
     normalized = text.lstrip("\ufeff").replace("\r\n", "\n").replace("\r", "\n")
-    return [block for block in re.split(r"\n[ \t]*\n+", normalized.lstrip().rstrip("\n"))
+    # Consume the whole run, including spaces/tabs on every blank line.
+    # Leaving alternate blank lines behind can hide the next cue's timing.
+    return [block for block in re.split(r"\n(?:[ \t]*\n)+", normalized.lstrip().rstrip("\n"))
             if block.strip()]
 
 

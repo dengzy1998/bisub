@@ -162,7 +162,8 @@ all text. Constants live together in `src/bisub/units.py`.
 ## Format notes
 
 - **SRT:** tolerant of UTF-8 BOM, CRLF, comma/dot milliseconds, optional indices,
-  and extra blank lines. Invalid blocks are skipped and counted; a nonempty
+  and extra blank lines (including consecutive space/tab-only separators).
+  Invalid blocks are skipped and counted; a nonempty
   file containing only malformed blocks fails with a friendly error. Empty cues
   are retained for `check`/`fix` to inspect. Output indices are sequential.
 - **WebVTT:** supports `WEBVTT` headers, optional cue identifiers, and timestamps
@@ -174,6 +175,7 @@ all text. Constants live together in `src/bisub/units.py`.
   CRLF and CR delimit records, and dialogue payload whitespace is preserved.
   Custom `Format` fields must be unique, nonempty, and include Start, End,
   and Text; Dialogue records under a malformed schema are counted as skipped.
+  Put Text last, as in standard ASS, so commas inside dialogue text remain literal.
   Styles, positioning, karaoke, and other typesetting are not preserved.
   Output has Script Info, one Default style, and Events. ASS centiseconds
   truncate sub-centisecond precision; SRT/WebVTT retain milliseconds.
@@ -208,7 +210,10 @@ millisecond rounding, including values immediately beside rounding boundaries.
 
 ## Testing
 
-<!-- TESTS: 4401 cases -->
+<!-- TESTS: 10941 cases -->
+
+Round 14: **10,941 tests**, adding 2,600 cases to the 8,341-test
+round-13 baseline (**+31.17%**).
 
 From a checkout, install the test extra and run:
 
@@ -326,3 +331,16 @@ before/after compatibility, README verification, and release gates.
 See [ROUND12_REVIEW.md](ROUND12_REVIEW.md) for atomic-output permission
 preservation, exhaustive mode coverage, final test counts, and publication
 gates.
+
+## Round 13 review
+
+See [ROUND13_REVIEW.md](ROUND13_REVIEW.md) for bounded regular-file reads,
+generated SRT/VTT and UTF-8 stream probes, API compatibility, fresh performance
+profiles and dependency-audit limits.
+
+## Round 14 review
+
+See [REVIEW-ROUND14.md](REVIEW-ROUND14.md) for the SRT/WebVTT whitespace-separator
+cue-loss fix,
+independent operation/QA oracles, API compatibility, local dependency review
+and fresh performance profiles.
