@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-01",
+  "project": "bisub",
+  "baseline_commit": "14b1a1a68eb96da0a7323ee18b429b64eaceadae",
+  "scope": "Offline only: local source, installed distribution metadata and dependency declarations. No network installs, latest-release or current-advisory claims.",
+  "api": {
+    "unchanged_public_classes_callables_and_annotated_fields": 46,
+    "removed": [],
+    "changed": [],
+    "added": [],
+    "production_source_byte_identical_to_baseline": true
+  },
+  "python": "3.12.3",
+  "installed": {
+    "pytest": "9.2.0",
+    "fonttools": "4.69.1",
+    "Brotli": "1.2.1",
+    "Markdown": "3.11.4",
+    "opencc-python-reimplemented": "0.1.7",
+    "pip": "24.0",
+    "setuptools": null,
+    "packaging": "26.4"
+  },
+  "pip_check": {
+    "exit_code": 0,
+    "output": "No broken requirements found."
+  },
+  "runtime_requirements": [],
+  "round14_comparison": {
+    "pytest": {
+      "round14": "9.2.0",
+      "round15": "9.2.0",
+      "unchanged": true
+    },
+    "fonttools": {
+      "round14": "4.69.1",
+      "round15": "4.69.1",
+      "unchanged": true
+    },
+    "Brotli": {
+      "round14": "1.2.1",
+      "round15": "1.2.1",
+      "unchanged": true
+    },
+    "Markdown": {
+      "round14": "3.11.4",
+      "round15": "3.11.4",
+      "unchanged": true
+    },
+    "opencc-python-reimplemented": {
+      "round14": "0.1.7",
+      "round15": "0.1.7",
+      "unchanged": true
+    },
+    "pip": {
+      "round14": "26.3",
+      "round15": "24.0",
+      "unchanged": false
+    },
+    "setuptools": {
+      "round14": null,
+      "round15": null,
+      "unchanged": true
+    },
+    "packaging": {
+      "round14": "26.4",
+      "round15": "26.4",
+      "unchanged": true
+    }
+  },
+  "decision": "Retain dependency floors: no reproduced dependency defect or local version conflict. Upstream release/advisory freshness could not be assessed within the local-only scope.",
+  "limits": [
+    "Only the installed Python and dependency set exercised; Python 3.9 and minimum dependency matrix not run.",
+    "No isolated builds or network/package installation."
+  ],
+  "environment_comparison_note": "Round 14 recorded the shared tool venv; round 15 uses each project venv. Pip metadata differs by environment, not by an installation during this task. Runtime dependencies match round 14."
+}

@@ -44,3 +44,16 @@ README/API behavior, dependency evidence, profiles and large-input benchmarks.
   candidates and all reachable historical Git blobs. Push attempts target only
   this project's already-public origin. Session summary records actual outcomes;
   this log does not assert a successful remote push. No submissions or deploys.
+
+
+## 2026-12-01 — round 15, backlog 277, resume #2
+
+- Verified and preserved surviving round-15 files; fresh full suite: **14,341 passed**
+  (10,941 baseline, +3,400, +31.08%). Production source unchanged.
+- Completed fresh malformed-input/Unicode probes, API and local dependency
+  review, large-input profiles and README usage verification. No reproduced
+  production defect; documentation and evidence corrections are described in
+  [REVIEW-ROUND15.md](REVIEW-ROUND15.md).
+- Commit gates: all three suites green, clean candidate-tree/history secret scan
+  and whitespace checks. One push attempt per existing origin; actual outcomes
+  recorded in the session handoff. No deployments, submissions or installs.

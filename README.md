@@ -210,10 +210,10 @@ millisecond rounding, including values immediately beside rounding boundaries.
 
 ## Testing
 
-<!-- TESTS: 10941 cases -->
+<!-- TESTS: 14341 cases -->
 
-Round 14: **10,941 tests**, adding 2,600 cases to the 8,341-test
-round-13 baseline (**+31.17%**).
+Round 15: **14,341 tests**, adding 3,400 cases to the 10,941-test
+round-14 baseline (**+31.08%**).
 
 From a checkout, install the test extra and run:
 
@@ -344,3 +344,14 @@ See [REVIEW-ROUND14.md](REVIEW-ROUND14.md) for the SRT/WebVTT whitespace-separat
 cue-loss fix,
 independent operation/QA oracles, API compatibility, local dependency review
 and fresh performance profiles.
+
+## Round 15 review
+
+See [REVIEW-ROUND15.md](REVIEW-ROUND15.md) for fresh seeded malformed-input
+and Unicode checks, independent expected-result tests, API stability, large-input
+profiles, local dependency audit limits, and final verification results.
+
+CJK-heavy lines retain the 18-unit default when `max_line=21`; this also
+applies to the Python QA API. A nondefault limit is used literally. Format
+conversion chains retain scalar text subject to each format’s structural and
+precision rules; ASS timestamps truncate to centiseconds.

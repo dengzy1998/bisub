@@ -1,0 +1,77 @@
+{
+  "session": "round 15 / backlog 277 / resume #2",
+  "baseline_commit": "14b1a1a68eb96da0a7323ee18b429b64eaceadae",
+  "baseline_tests": 10941,
+  "added_tests": 3400,
+  "final_tests": 14341,
+  "growth_percent": 31.0758,
+  "full_suite": {
+    "exit_code": 0,
+    "passed": 14341,
+    "summary": "14341 passed in 79.27s (0:01:19)",
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "command": "./.venv/bin/python -m pytest -q",
+  "log": ".round15-evidence/bisub-resume-initial.log",
+  "test_round15_sha256": "58090cf40efdc0a7c549a57a10425fed8578551cdc998c6219174ac793468047",
+  "production_source_byte_identical_to_round14": true,
+  "source_hashes": {
+    "src/bisub/__init__.py": "6548850374f559d0ccb59bcff439937c63213cc1943770d169ffcc52f1a7a1fc",
+    "src/bisub/__main__.py": "3ba8ca9eda00342bdf8c3be80e6527c6c544435a396aa9301a329249a9a44342",
+    "src/bisub/cli.py": "c8f30fa08eaa676eac79b576e1a6c09fe10e4b52db8e0e74b1dffd020b20b209",
+    "src/bisub/formats.py": "fc4a5d1a1327d12980f153803fc44d906b4eb9a24addf99b216b8bbab484e6d1",
+    "src/bisub/io.py": "c7a20cfb4d10130af655d968a76edbdda2ee472466e4c2b95c24141a88bdb003",
+    "src/bisub/model.py": "383623c4844c3ae56b29c0a4f867ef7a6d7a1f01a59951911532732a43eb30fd",
+    "src/bisub/operations.py": "74c4b0644e08cd98ff8e81276fcfc1e9f99d368d1478f4368035dd2ebddbaa16",
+    "src/bisub/qa.py": "858034d7a28c962aecb511e865eacb2fc6180d5dee74ed3e11e675388d0bb8e3",
+    "src/bisub/safeio.py": "29f7ba363b523e29fdd073647ba99539cd651962ebb11144466343aa1725ccd6",
+    "src/bisub/units.py": "14ef407e6e4326eac9186e7b2cc6d8d1e4e98d6637e26c4ce60ade8e4c37a68b"
+  },
+  "api_unchanged_entries": 46,
+  "readme_checks": {
+    "shell_usage_examples": 16,
+    "python_examples": 1,
+    "command_help_checks": 7,
+    "output_sha256": {
+      "bilingual.srt": "dcce84be7a5ef0c512f2db263edd2b6103d2a2fc9d0ec53a8d8a3109a6194cd2",
+      "compact.srt": "dcce84be7a5ef0c512f2db263edd2b6103d2a2fc9d0ec53a8d8a3109a6194cd2",
+      "delayed.srt": "d2862e3d1bd92644825f715eef91ae3e411b9407763cff600b096903aafe670b",
+      "earlier.srt": "9c089a82087ddcaad6f1e3009c7c81c73f18a5e1239d814a4c1fb34e602c3fd7",
+      "en.srt": "f9f2d814128b5804fdf91ee6489b83875a26e289dc6274ea0b9de2768c85408f",
+      "english-first.srt": "33abc37914809a2be2ac9e6f8758e3c5f94f39875578ad0d61f55698cd5db61c",
+      "fixed.srt": "dcce84be7a5ef0c512f2db263edd2b6103d2a2fc9d0ec53a8d8a3109a6194cd2",
+      "input.ass": "1464a1dffb844c22e749dc2faeda9040473564de9071f89982cd8503b92151f7",
+      "input.srt": "dcce84be7a5ef0c512f2db263edd2b6103d2a2fc9d0ec53a8d8a3109a6194cd2",
+      "input.vtt": "901ddbc73fc0c669bf9237cefa1e277b8b8963bae808ed00b37a20bfcc0ffcbd",
+      "output.srt": "dcce84be7a5ef0c512f2db263edd2b6103d2a2fc9d0ec53a8d8a3109a6194cd2",
+      "output.vtt": "901ddbc73fc0c669bf9237cefa1e277b8b8963bae808ed00b37a20bfcc0ffcbd",
+      "readable.srt": "dcce84be7a5ef0c512f2db263edd2b6103d2a2fc9d0ec53a8d8a3109a6194cd2",
+      "shifted.vtt": "381afd33f296ba88deff8e3d5f69337c4219d9f7beb38c630ad9c66171022e45",
+      "simplified.srt": "dcce84be7a5ef0c512f2db263edd2b6103d2a2fc9d0ec53a8d8a3109a6194cd2",
+      "traditional.srt": "dcce84be7a5ef0c512f2db263edd2b6103d2a2fc9d0ec53a8d8a3109a6194cd2",
+      "zh.srt": "7437accc2d50fc86cab9145222af1e9a51b2dbd31374356358aefd5a8321ee96"
+    },
+    "scope": "offline installed checkout; installation/network and pytest blocks excluded",
+    "invocation": "project venv Python with src on PYTHONPATH; local console wrapper; no installation"
+  },
+  "fresh_resume_probes": {
+    "seed_base": "0x152277",
+    "unexpected_exceptions": [],
+    "cases": {
+      "mutated_subtitle_containers_all_readers": 5000
+    },
+    "scope": "Fresh resume probes using local source and synthetic fonts only; no network, no production fixtures downloaded.",
+    "harness": ".round15-evidence/resume_review.py (workspace)",
+    "harness_sha256": "6a965045b358649583c83247557bc6155e5c9735eed3438670df29923f6b830d",
+    "reproduction": "Run .venv-tools/bin/python .round15-evidence/resume_review.py from the OSS trio workspace. Each seed uses random.Random(0x152277 + seed); see harness for full token corpus and mutations."
+  },
+  "limitations": [
+    "Only the installed Python and dependency set exercised; Python 3.9 and minimum dependency matrix not run.",
+    "No isolated builds or network/package installation.",
+    "Dependency freshness and new upstream advisories not assessed under local-only scope.",
+    "Benchmarks are descriptive, not CPU-isolated; tracemalloc excludes native allocations."
+  ],
+  "publication_gate": "All three complete suites green; complete candidate-tree and reachable-history secret scan clean; one push attempt per repo after commit, recorded in workspace .round15-evidence/resume-push-results.json."
+}

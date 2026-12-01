@@ -1,0 +1,11 @@
+{
+  "seed_base": "0x152277",
+  "unexpected_exceptions": [],
+  "cases": {
+    "mutated_subtitle_containers_all_readers": 5000
+  },
+  "scope": "Fresh resume probes using local source and synthetic fonts only; no network, no production fixtures downloaded.",
+  "harness": ".round15-evidence/resume_review.py (workspace)",
+  "harness_sha256": "6a965045b358649583c83247557bc6155e5c9735eed3438670df29923f6b830d",
+  "reproduction": "Run .venv-tools/bin/python .round15-evidence/resume_review.py from the OSS trio workspace. Each seed uses random.Random(0x152277 + seed); see harness for full token corpus and mutations."
+}
