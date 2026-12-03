@@ -14,3 +14,5 @@ htmlcov/
 .mypy_cache/
 .ruff_cache/
 .DS_Store
+
+.round18-tmp/

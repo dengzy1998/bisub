@@ -1,0 +1,83 @@
+{
+  "python": "3.12.3",
+  "results": [
+    {
+      "workload": "SRT parse",
+      "size": 10000,
+      "seconds": [
+        0.430565757000295,
+        0.8898275340006876,
+        0.5885069599999042
+      ],
+      "median_seconds": 0.5885069599999042,
+      "python_peak_bytes": 4939812,
+      "result_size": 10000,
+      "profile": "         330020 function calls in 1.006 seconds\n\n   Ordered by: cumulative time\n   List reduced from 26 to 8 due to restriction <8>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000    1.008    1.008 benchmark.py:49(parse)\n        1    0.000    0.000    1.008    1.008 formats.py:84(parse_srt)\n        1    0.281    0.281    1.008    1.008 formats.py:55(_parse_timed)\n    30000    0.156    0.000    0.550    0.000 formats.py:73(<genexpr>)\n    20000    0.193    0.000    0.394    0.000 formats.py:15(timestamp_ms)\n    30000    0.030    0.000    0.166    0.000 __init__.py:169(fullmatch)\n    30000    0.101    0.000    0.101    0.000 {method 'fullmatch' of 're.Pattern' objects}\n        1    0.069    0.069    0.094    0.094 formats.py:46(_blocks)\n\n\n"
+    },
+    {
+      "workload": "sparse merge",
+      "size": 10000,
+      "seconds": [
+        0.1978768429999036,
+        0.21085695799956738,
+        0.21301967799990962
+      ],
+      "median_seconds": 0.21085695799956738,
+      "python_peak_bytes": 5322036,
+      "result_size": 10000,
+      "profile": "         320007 function calls in 0.585 seconds\n\n   Ordered by: cumulative time\n   List reduced from 25 to 8 due to restriction <8>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.001    0.001    0.585    0.585 benchmark.py:54(<lambda>)\n        1    0.210    0.210    0.584    0.584 operations.py:108(merge)\n    20000    0.229    0.000    0.310    0.000 dataclasses.py:1533(replace)\n        1    0.012    0.012    0.108    0.108 operations.py:11(renumber)\n    20000    0.054    0.000    0.057    0.000 dataclasses.py:1289(_is_dataclass_instance)\n    70000    0.011    0.000    0.011    0.000 {built-in method builtins.getattr}\n    20000    0.010    0.000    0.010    0.000 {built-in method builtins.len}\n        3    0.005    0.002    0.010    0.003 {built-in method builtins.sorted}\n\n\n"
+    },
+    {
+      "workload": "SRT parse",
+      "size": 20000,
+      "seconds": [
+        0.7992892950005626,
+        1.0047610699994038,
+        1.214527260000068
+      ],
+      "median_seconds": 1.0047610699994038,
+      "python_peak_bytes": 9915436,
+      "result_size": 20000,
+      "profile": "         660020 function calls in 2.593 seconds\n\n   Ordered by: cumulative time\n   List reduced from 26 to 8 due to restriction <8>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000    2.598    2.598 benchmark.py:49(parse)\n        1    0.000    0.000    2.598    2.598 formats.py:84(parse_srt)\n        1    0.369    0.369    2.598    2.598 formats.py:55(_parse_timed)\n    60000    0.107    0.000    1.461    0.000 formats.py:73(<genexpr>)\n    40000    0.641    0.000    1.354    0.000 formats.py:15(timestamp_ms)\n    60000    0.194    0.000    0.643    0.000 __init__.py:169(fullmatch)\n    60000    0.301    0.000    0.301    0.000 {method 'fullmatch' of 're.Pattern' objects}\n    20000    0.299    0.000    0.299    0.000 {method 'match' of 're.Pattern' objects}\n\n\n"
+    },
+    {
+      "workload": "sparse merge",
+      "size": 20000,
+      "seconds": [
+        0.4214865240001018,
+        0.6781745600001159,
+        1.0928492879993428
+      ],
+      "median_seconds": 0.6781745600001159,
+      "python_peak_bytes": 11616148,
+      "result_size": 20000,
+      "profile": "         640007 function calls in 1.626 seconds\n\n   Ordered by: cumulative time\n   List reduced from 25 to 8 due to restriction <8>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.002    0.002    1.626    1.626 benchmark.py:54(<lambda>)\n        1    0.457    0.457    1.624    1.624 operations.py:108(merge)\n    40000    0.522    0.000    0.819    0.000 dataclasses.py:1533(replace)\n        1    0.050    0.050    0.684    0.684 operations.py:11(renumber)\n   140000    0.156    0.000    0.156    0.000 {built-in method builtins.getattr}\n    20000    0.129    0.000    0.129    0.000 {built-in method _heapq.heappush}\n    40000    0.077    0.000    0.077    0.000 {method 'values' of 'dict' objects}\n    20000    0.064    0.000    0.064    0.000 {method 'items' of 'dict' objects}\n\n\n"
+    },
+    {
+      "workload": "long word wrap",
+      "size": 100000,
+      "seconds": [
+        0.9025991160006015,
+        0.7045364129999143,
+        2.2376878180002677
+      ],
+      "median_seconds": 0.9025991160006015,
+      "python_peak_bytes": 7001906,
+      "result_size": 5556,
+      "profile": "         2694450 function calls in 6.764 seconds\n\n   Ordered by: cumulative time\n   List reduced from 17 to 8 due to restriction <8>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000    6.764    6.764 benchmark.py:56(<lambda>)\n        1    0.533    0.533    6.764    6.764 operations.py:22(wrap_line)\n   105557    0.814    0.000    5.295    0.000 {built-in method builtins.sum}\n   105556    0.370    0.000    3.994    0.000 units.py:32(reading_units)\n   305555    1.882    0.000    3.631    0.000 units.py:15(character_units)\n   311111    0.642    0.000    2.995    0.000 units.py:34(<genexpr>)\n        1    0.192    0.192    2.046    2.046 units.py:37(line_limit)\n   100001    0.208    0.000    1.486    0.000 units.py:44(<genexpr>)\n\n\n"
+    },
+    {
+      "workload": "long word wrap",
+      "size": 200000,
+      "seconds": [
+        2.316405143999873,
+        2.0765191050004432,
+        2.307982668000477
+      ],
+      "median_seconds": 2.307982668000477,
+      "python_peak_bytes": 14024978,
+      "result_size": 11112,
+      "profile": "         5388902 function calls in 9.501 seconds\n\n   Ordered by: cumulative time\n   List reduced from 17 to 8 due to restriction <8>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000    9.501    9.501 benchmark.py:56(<lambda>)\n        1    0.567    0.567    9.501    9.501 operations.py:22(wrap_line)\n   211113    0.653    0.000    8.049    0.000 {built-in method builtins.sum}\n   611111    3.114    0.000    6.159    0.000 units.py:15(character_units)\n   211112    0.347    0.000    5.202    0.000 units.py:32(reading_units)\n   622223    0.645    0.000    4.390    0.000 units.py:34(<genexpr>)\n        1    0.220    0.220    3.586    3.586 units.py:37(line_limit)\n   200001    0.592    0.000    3.007    0.000 units.py:44(<genexpr>)\n\n\n"
+    }
+  ]
+}
