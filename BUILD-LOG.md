@@ -57,3 +57,16 @@ README/API behavior, dependency evidence, profiles and large-input benchmarks.
 - Commit gates: all three suites green, clean candidate-tree/history secret scan
   and whitespace checks. One push attempt per existing origin; actual outcomes
   recorded in the session handoff. No deployments, submissions or installs.
+
+## 2026-12-03 — round 19
+
+- Preserved explicit U+2028/U+2029 breaks in wrapped cue text; regression
+  tests confirmed the separators were lost only when the automatic wrapping
+  path crossed them.
+- Full suite: **32,151 → 41,796 passed** (+30.00%); 9,645 deterministic
+  malformed-input, Unicode, timestamp, and operation cases.
+- Raised the setuptools build floor with Python-version markers. Python 3.9
+  remains supported at its latest compatible setuptools line; the outstanding
+  upstream Py3.9/macOS normalization advisory is recorded in
+  [REVIEW-ROUND19.md](REVIEW-ROUND19.md).
+- Fresh README testing instructions and basetemp path use `.pytest-tmp/round19`.

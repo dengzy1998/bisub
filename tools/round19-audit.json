@@ -1,0 +1,270 @@
+{
+  "baseline_commit": "2cc545eb1bc7b3e669e6e5ad759828b22b931dad",
+  "python": "3.12.3",
+  "api_before": {
+    "src/bisub/__init__.py": {},
+    "src/bisub/__main__.py": {},
+    "src/bisub/cli.py": {
+      "offset_ms": "arguments(posonlyargs=[], args=[arg(arg='value', annotation=Name(id='str', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Name(id='int', ctx=Load())",
+      "build_parser": "arguments(posonlyargs=[], args=[], kwonlyargs=[], kw_defaults=[], defaults=[]):Attribute(value=Name(id='argparse', ctx=Load()), attr='ArgumentParser', ctx=Load())",
+      "main": "arguments(posonlyargs=[], args=[arg(arg='argv', annotation=Subscript(value=Name(id='Optional', ctx=Load()), slice=Subscript(value=Name(id='List', ctx=Load()), slice=Name(id='str', ctx=Load()), ctx=Load()), ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[Constant(value=None)]):Name(id='int', ctx=Load())"
+    },
+    "src/bisub/formats.py": {
+      "timestamp_ms": "arguments(posonlyargs=[], args=[arg(arg='value', annotation=Name(id='str', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Name(id='int', ctx=Load())",
+      "format_timestamp": "arguments(posonlyargs=[], args=[arg(arg='ms', annotation=Name(id='int', ctx=Load())), arg(arg='ass', annotation=Name(id='bool', ctx=Load())), arg(arg='vtt', annotation=Name(id='bool', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[Constant(value=False), Constant(value=False)]):Name(id='str', ctx=Load())",
+      "parse_srt": "arguments(posonlyargs=[], args=[arg(arg='text', annotation=Name(id='str', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Name(id='ParseResult', ctx=Load())",
+      "parse_vtt": "arguments(posonlyargs=[], args=[arg(arg='text', annotation=Name(id='str', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Name(id='ParseResult', ctx=Load())",
+      "parse_ass": "arguments(posonlyargs=[], args=[arg(arg='text', annotation=Name(id='str', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Name(id='ParseResult', ctx=Load())",
+      "write_srt": "arguments(posonlyargs=[], args=[arg(arg='cues', annotation=Subscript(value=Name(id='Iterable', ctx=Load()), slice=Name(id='Cue', ctx=Load()), ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Name(id='str', ctx=Load())",
+      "write_vtt": "arguments(posonlyargs=[], args=[arg(arg='cues', annotation=Subscript(value=Name(id='Iterable', ctx=Load()), slice=Name(id='Cue', ctx=Load()), ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Name(id='str', ctx=Load())",
+      "write_ass": "arguments(posonlyargs=[], args=[arg(arg='cues', annotation=Subscript(value=Name(id='Iterable', ctx=Load()), slice=Name(id='Cue', ctx=Load()), ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Name(id='str', ctx=Load())"
+    },
+    "src/bisub/io.py": {
+      "decode_bytes": "arguments(posonlyargs=[], args=[arg(arg='data', annotation=Name(id='bytes', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Name(id='str', ctx=Load())",
+      "read_text": "arguments(posonlyargs=[], args=[arg(arg='path', annotation=Name(id='str', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Name(id='str', ctx=Load())",
+      "write_text": "arguments(posonlyargs=[], args=[arg(arg='path', annotation=Name(id='str', ctx=Load())), arg(arg='text', annotation=Name(id='str', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Constant(value=None)",
+      "infer_format": "arguments(posonlyargs=[], args=[arg(arg='path', annotation=Name(id='str', ctx=Load())), arg(arg='explicit', annotation=Subscript(value=Name(id='Optional', ctx=Load()), slice=Name(id='str', ctx=Load()), ctx=Load())), arg(arg='default', annotation=Subscript(value=Name(id='Optional', ctx=Load()), slice=Name(id='str', ctx=Load()), ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[Constant(value=None), Constant(value=None)]):Name(id='str', ctx=Load())",
+      "read_subtitles": "arguments(posonlyargs=[], args=[arg(arg='path', annotation=Name(id='str', ctx=Load())), arg(arg='fmt', annotation=Subscript(value=Name(id='Optional', ctx=Load()), slice=Name(id='str', ctx=Load()), ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[Constant(value=None)]):Name(id='ParseResult', ctx=Load())",
+      "write_subtitles": "arguments(posonlyargs=[], args=[arg(arg='path', annotation=Name(id='str', ctx=Load())), arg(arg='cues', annotation=Subscript(value=Name(id='list', ctx=Load()), slice=Name(id='Cue', ctx=Load()), ctx=Load())), arg(arg='fmt', annotation=Subscript(value=Name(id='Optional', ctx=Load()), slice=Name(id='str', ctx=Load()), ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[Constant(value=None)]):Constant(value=None)"
+    },
+    "src/bisub/model.py": {
+      "Cue": [],
+      "Cue.index": [
+        "Name(id='int', ctx=Load())",
+        null
+      ],
+      "Cue.start_ms": [
+        "Name(id='int', ctx=Load())",
+        null
+      ],
+      "Cue.end_ms": [
+        "Name(id='int', ctx=Load())",
+        null
+      ],
+      "Cue.lines": [
+        "Subscript(value=Name(id='List', ctx=Load()), slice=Name(id='str', ctx=Load()), ctx=Load())",
+        null
+      ],
+      "ParseResult": [],
+      "ParseResult.cues": [
+        "Subscript(value=Name(id='List', ctx=Load()), slice=Name(id='Cue', ctx=Load()), ctx=Load())",
+        "Call(func=Name(id='field', ctx=Load()), args=[], keywords=[keyword(arg='default_factory', value=Name(id='list', ctx=Load()))])"
+      ],
+      "ParseResult.skipped_count": [
+        "Name(id='int', ctx=Load())",
+        "Constant(value=0)"
+      ]
+    },
+    "src/bisub/operations.py": {
+      "renumber": "arguments(posonlyargs=[], args=[arg(arg='cues', annotation=Subscript(value=Name(id='List', ctx=Load()), slice=Name(id='Cue', ctx=Load()), ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Subscript(value=Name(id='List', ctx=Load()), slice=Name(id='Cue', ctx=Load()), ctx=Load())",
+      "shift": "arguments(posonlyargs=[], args=[arg(arg='cues', annotation=Subscript(value=Name(id='List', ctx=Load()), slice=Name(id='Cue', ctx=Load()), ctx=Load())), arg(arg='offset_ms', annotation=Name(id='int', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Subscript(value=Name(id='List', ctx=Load()), slice=Name(id='Cue', ctx=Load()), ctx=Load())",
+      "wrap_line": "arguments(posonlyargs=[], args=[arg(arg='text', annotation=Name(id='str', ctx=Load())), arg(arg='max_line', annotation=Name(id='float', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[Name(id='DEFAULT_MAX_LINE_UNITS', ctx=Load())]):Subscript(value=Name(id='List', ctx=Load()), slice=Name(id='str', ctx=Load()), ctx=Load())",
+      "split": "arguments(posonlyargs=[], args=[arg(arg='cues', annotation=Subscript(value=Name(id='List', ctx=Load()), slice=Name(id='Cue', ctx=Load()), ctx=Load())), arg(arg='max_cps', annotation=Name(id='float', ctx=Load())), arg(arg='max_line', annotation=Name(id='float', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[Name(id='DEFAULT_SPLIT_CPS', ctx=Load()), Name(id='DEFAULT_MAX_LINE_UNITS', ctx=Load())]):Subscript(value=Name(id='List', ctx=Load()), slice=Name(id='Cue', ctx=Load()), ctx=Load())",
+      "merge": "arguments(posonlyargs=[], args=[arg(arg='primary', annotation=Subscript(value=Name(id='List', ctx=Load()), slice=Name(id='Cue', ctx=Load()), ctx=Load())), arg(arg='secondary', annotation=Subscript(value=Name(id='List', ctx=Load()), slice=Name(id='Cue', ctx=Load()), ctx=Load())), arg(arg='swap', annotation=Name(id='bool', ctx=Load())), arg(arg='drop_unmatched', annotation=Name(id='bool', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[Constant(value=False), Constant(value=False)]):Subscript(value=Name(id='List', ctx=Load()), slice=Name(id='Cue', ctx=Load()), ctx=Load())",
+      "fix": "arguments(posonlyargs=[], args=[arg(arg='cues', annotation=Subscript(value=Name(id='List', ctx=Load()), slice=Name(id='Cue', ctx=Load()), ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Subscript(value=Name(id='List', ctx=Load()), slice=Name(id='Cue', ctx=Load()), ctx=Load())",
+      "zhconv": "arguments(posonlyargs=[], args=[arg(arg='cues', annotation=Subscript(value=Name(id='List', ctx=Load()), slice=Name(id='Cue', ctx=Load()), ctx=Load())), arg(arg='target', annotation=Name(id='str', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Subscript(value=Name(id='List', ctx=Load()), slice=Name(id='Cue', ctx=Load()), ctx=Load())"
+    },
+    "src/bisub/qa.py": {
+      "Issue": [],
+      "Issue.cue_index": [
+        "Name(id='int', ctx=Load())",
+        null
+      ],
+      "Issue.code": [
+        "Name(id='str', ctx=Load())",
+        null
+      ],
+      "Issue.severity": [
+        "Name(id='str', ctx=Load())",
+        null
+      ],
+      "Issue.message": [
+        "Name(id='str', ctx=Load())",
+        null
+      ],
+      "check": "arguments(posonlyargs=[], args=[arg(arg='cues', annotation=Subscript(value=Name(id='List', ctx=Load()), slice=Name(id='Cue', ctx=Load()), ctx=Load())), arg(arg='max_cps', annotation=Name(id='float', ctx=Load())), arg(arg='max_line', annotation=Name(id='float', ctx=Load())), arg(arg='min_duration_ms', annotation=Name(id='int', ctx=Load())), arg(arg='max_duration_ms', annotation=Name(id='int', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[Name(id='DEFAULT_CHECK_CPS', ctx=Load()), Name(id='DEFAULT_MAX_LINE_UNITS', ctx=Load()), Name(id='DEFAULT_MIN_DURATION_MS', ctx=Load()), Name(id='DEFAULT_MAX_DURATION_MS', ctx=Load())]):Subscript(value=Name(id='List', ctx=Load()), slice=Name(id='Issue', ctx=Load()), ctx=Load())",
+      "report": "arguments(posonlyargs=[], args=[arg(arg='issues', annotation=Subscript(value=Name(id='List', ctx=Load()), slice=Name(id='Issue', ctx=Load()), ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Subscript(value=Name(id='Dict', ctx=Load()), slice=Tuple(elts=[Name(id='str', ctx=Load()), Name(id='Any', ctx=Load())], ctx=Load()), ctx=Load())"
+    },
+    "src/bisub/safeio.py": {
+      "read_bytes": "arguments(posonlyargs=[], args=[arg(arg='path'), arg(arg='limit')], kwonlyargs=[], kw_defaults=[], defaults=[Name(id='MAX_INPUT_BYTES', ctx=Load())]):",
+      "read_stream": "arguments(posonlyargs=[], args=[arg(arg='stream'), arg(arg='limit')], kwonlyargs=[], kw_defaults=[], defaults=[Name(id='MAX_INPUT_BYTES', ctx=Load())]):",
+      "atomic_write": "arguments(posonlyargs=[], args=[arg(arg='path'), arg(arg='text')], kwonlyargs=[], kw_defaults=[], defaults=[]):"
+    },
+    "src/bisub/units.py": {
+      "character_units": "arguments(posonlyargs=[], args=[arg(arg='char', annotation=Name(id='str', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Name(id='float', ctx=Load())",
+      "reading_units": "arguments(posonlyargs=[], args=[arg(arg='text', annotation=Name(id='str', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Name(id='float', ctx=Load())",
+      "line_limit": "arguments(posonlyargs=[], args=[arg(arg='text', annotation=Name(id='str', ctx=Load())), arg(arg='max_line', annotation=Name(id='float', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[Name(id='DEFAULT_MAX_LINE_UNITS', ctx=Load())]):Name(id='float', ctx=Load())",
+      "cps": "arguments(posonlyargs=[], args=[arg(arg='lines', annotation=Subscript(value=Name(id='list', ctx=Load()), slice=Name(id='str', ctx=Load()), ctx=Load())), arg(arg='duration_ms', annotation=Name(id='int', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Name(id='float', ctx=Load())"
+    }
+  },
+  "api_after": {
+    "src/bisub/__init__.py": {},
+    "src/bisub/__main__.py": {},
+    "src/bisub/cli.py": {
+      "offset_ms": "arguments(posonlyargs=[], args=[arg(arg='value', annotation=Name(id='str', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Name(id='int', ctx=Load())",
+      "build_parser": "arguments(posonlyargs=[], args=[], kwonlyargs=[], kw_defaults=[], defaults=[]):Attribute(value=Name(id='argparse', ctx=Load()), attr='ArgumentParser', ctx=Load())",
+      "main": "arguments(posonlyargs=[], args=[arg(arg='argv', annotation=Subscript(value=Name(id='Optional', ctx=Load()), slice=Subscript(value=Name(id='List', ctx=Load()), slice=Name(id='str', ctx=Load()), ctx=Load()), ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[Constant(value=None)]):Name(id='int', ctx=Load())"
+    },
+    "src/bisub/formats.py": {
+      "timestamp_ms": "arguments(posonlyargs=[], args=[arg(arg='value', annotation=Name(id='str', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Name(id='int', ctx=Load())",
+      "format_timestamp": "arguments(posonlyargs=[], args=[arg(arg='ms', annotation=Name(id='int', ctx=Load())), arg(arg='ass', annotation=Name(id='bool', ctx=Load())), arg(arg='vtt', annotation=Name(id='bool', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[Constant(value=False), Constant(value=False)]):Name(id='str', ctx=Load())",
+      "parse_srt": "arguments(posonlyargs=[], args=[arg(arg='text', annotation=Name(id='str', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Name(id='ParseResult', ctx=Load())",
+      "parse_vtt": "arguments(posonlyargs=[], args=[arg(arg='text', annotation=Name(id='str', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Name(id='ParseResult', ctx=Load())",
+      "parse_ass": "arguments(posonlyargs=[], args=[arg(arg='text', annotation=Name(id='str', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Name(id='ParseResult', ctx=Load())",
+      "write_srt": "arguments(posonlyargs=[], args=[arg(arg='cues', annotation=Subscript(value=Name(id='Iterable', ctx=Load()), slice=Name(id='Cue', ctx=Load()), ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Name(id='str', ctx=Load())",
+      "write_vtt": "arguments(posonlyargs=[], args=[arg(arg='cues', annotation=Subscript(value=Name(id='Iterable', ctx=Load()), slice=Name(id='Cue', ctx=Load()), ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Name(id='str', ctx=Load())",
+      "write_ass": "arguments(posonlyargs=[], args=[arg(arg='cues', annotation=Subscript(value=Name(id='Iterable', ctx=Load()), slice=Name(id='Cue', ctx=Load()), ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Name(id='str', ctx=Load())"
+    },
+    "src/bisub/io.py": {
+      "decode_bytes": "arguments(posonlyargs=[], args=[arg(arg='data', annotation=Name(id='bytes', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Name(id='str', ctx=Load())",
+      "read_text": "arguments(posonlyargs=[], args=[arg(arg='path', annotation=Name(id='str', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Name(id='str', ctx=Load())",
+      "write_text": "arguments(posonlyargs=[], args=[arg(arg='path', annotation=Name(id='str', ctx=Load())), arg(arg='text', annotation=Name(id='str', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Constant(value=None)",
+      "infer_format": "arguments(posonlyargs=[], args=[arg(arg='path', annotation=Name(id='str', ctx=Load())), arg(arg='explicit', annotation=Subscript(value=Name(id='Optional', ctx=Load()), slice=Name(id='str', ctx=Load()), ctx=Load())), arg(arg='default', annotation=Subscript(value=Name(id='Optional', ctx=Load()), slice=Name(id='str', ctx=Load()), ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[Constant(value=None), Constant(value=None)]):Name(id='str', ctx=Load())",
+      "read_subtitles": "arguments(posonlyargs=[], args=[arg(arg='path', annotation=Name(id='str', ctx=Load())), arg(arg='fmt', annotation=Subscript(value=Name(id='Optional', ctx=Load()), slice=Name(id='str', ctx=Load()), ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[Constant(value=None)]):Name(id='ParseResult', ctx=Load())",
+      "write_subtitles": "arguments(posonlyargs=[], args=[arg(arg='path', annotation=Name(id='str', ctx=Load())), arg(arg='cues', annotation=Subscript(value=Name(id='list', ctx=Load()), slice=Name(id='Cue', ctx=Load()), ctx=Load())), arg(arg='fmt', annotation=Subscript(value=Name(id='Optional', ctx=Load()), slice=Name(id='str', ctx=Load()), ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[Constant(value=None)]):Constant(value=None)"
+    },
+    "src/bisub/model.py": {
+      "Cue": [],
+      "Cue.index": [
+        "Name(id='int', ctx=Load())",
+        null
+      ],
+      "Cue.start_ms": [
+        "Name(id='int', ctx=Load())",
+        null
+      ],
+      "Cue.end_ms": [
+        "Name(id='int', ctx=Load())",
+        null
+      ],
+      "Cue.lines": [
+        "Subscript(value=Name(id='List', ctx=Load()), slice=Name(id='str', ctx=Load()), ctx=Load())",
+        null
+      ],
+      "ParseResult": [],
+      "ParseResult.cues": [
+        "Subscript(value=Name(id='List', ctx=Load()), slice=Name(id='Cue', ctx=Load()), ctx=Load())",
+        "Call(func=Name(id='field', ctx=Load()), args=[], keywords=[keyword(arg='default_factory', value=Name(id='list', ctx=Load()))])"
+      ],
+      "ParseResult.skipped_count": [
+        "Name(id='int', ctx=Load())",
+        "Constant(value=0)"
+      ]
+    },
+    "src/bisub/operations.py": {
+      "renumber": "arguments(posonlyargs=[], args=[arg(arg='cues', annotation=Subscript(value=Name(id='List', ctx=Load()), slice=Name(id='Cue', ctx=Load()), ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Subscript(value=Name(id='List', ctx=Load()), slice=Name(id='Cue', ctx=Load()), ctx=Load())",
+      "shift": "arguments(posonlyargs=[], args=[arg(arg='cues', annotation=Subscript(value=Name(id='List', ctx=Load()), slice=Name(id='Cue', ctx=Load()), ctx=Load())), arg(arg='offset_ms', annotation=Name(id='int', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Subscript(value=Name(id='List', ctx=Load()), slice=Name(id='Cue', ctx=Load()), ctx=Load())",
+      "wrap_line": "arguments(posonlyargs=[], args=[arg(arg='text', annotation=Name(id='str', ctx=Load())), arg(arg='max_line', annotation=Name(id='float', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[Name(id='DEFAULT_MAX_LINE_UNITS', ctx=Load())]):Subscript(value=Name(id='List', ctx=Load()), slice=Name(id='str', ctx=Load()), ctx=Load())",
+      "split": "arguments(posonlyargs=[], args=[arg(arg='cues', annotation=Subscript(value=Name(id='List', ctx=Load()), slice=Name(id='Cue', ctx=Load()), ctx=Load())), arg(arg='max_cps', annotation=Name(id='float', ctx=Load())), arg(arg='max_line', annotation=Name(id='float', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[Name(id='DEFAULT_SPLIT_CPS', ctx=Load()), Name(id='DEFAULT_MAX_LINE_UNITS', ctx=Load())]):Subscript(value=Name(id='List', ctx=Load()), slice=Name(id='Cue', ctx=Load()), ctx=Load())",
+      "merge": "arguments(posonlyargs=[], args=[arg(arg='primary', annotation=Subscript(value=Name(id='List', ctx=Load()), slice=Name(id='Cue', ctx=Load()), ctx=Load())), arg(arg='secondary', annotation=Subscript(value=Name(id='List', ctx=Load()), slice=Name(id='Cue', ctx=Load()), ctx=Load())), arg(arg='swap', annotation=Name(id='bool', ctx=Load())), arg(arg='drop_unmatched', annotation=Name(id='bool', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[Constant(value=False), Constant(value=False)]):Subscript(value=Name(id='List', ctx=Load()), slice=Name(id='Cue', ctx=Load()), ctx=Load())",
+      "fix": "arguments(posonlyargs=[], args=[arg(arg='cues', annotation=Subscript(value=Name(id='List', ctx=Load()), slice=Name(id='Cue', ctx=Load()), ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Subscript(value=Name(id='List', ctx=Load()), slice=Name(id='Cue', ctx=Load()), ctx=Load())",
+      "zhconv": "arguments(posonlyargs=[], args=[arg(arg='cues', annotation=Subscript(value=Name(id='List', ctx=Load()), slice=Name(id='Cue', ctx=Load()), ctx=Load())), arg(arg='target', annotation=Name(id='str', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Subscript(value=Name(id='List', ctx=Load()), slice=Name(id='Cue', ctx=Load()), ctx=Load())"
+    },
+    "src/bisub/qa.py": {
+      "Issue": [],
+      "Issue.cue_index": [
+        "Name(id='int', ctx=Load())",
+        null
+      ],
+      "Issue.code": [
+        "Name(id='str', ctx=Load())",
+        null
+      ],
+      "Issue.severity": [
+        "Name(id='str', ctx=Load())",
+        null
+      ],
+      "Issue.message": [
+        "Name(id='str', ctx=Load())",
+        null
+      ],
+      "check": "arguments(posonlyargs=[], args=[arg(arg='cues', annotation=Subscript(value=Name(id='List', ctx=Load()), slice=Name(id='Cue', ctx=Load()), ctx=Load())), arg(arg='max_cps', annotation=Name(id='float', ctx=Load())), arg(arg='max_line', annotation=Name(id='float', ctx=Load())), arg(arg='min_duration_ms', annotation=Name(id='int', ctx=Load())), arg(arg='max_duration_ms', annotation=Name(id='int', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[Name(id='DEFAULT_CHECK_CPS', ctx=Load()), Name(id='DEFAULT_MAX_LINE_UNITS', ctx=Load()), Name(id='DEFAULT_MIN_DURATION_MS', ctx=Load()), Name(id='DEFAULT_MAX_DURATION_MS', ctx=Load())]):Subscript(value=Name(id='List', ctx=Load()), slice=Name(id='Issue', ctx=Load()), ctx=Load())",
+      "report": "arguments(posonlyargs=[], args=[arg(arg='issues', annotation=Subscript(value=Name(id='List', ctx=Load()), slice=Name(id='Issue', ctx=Load()), ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Subscript(value=Name(id='Dict', ctx=Load()), slice=Tuple(elts=[Name(id='str', ctx=Load()), Name(id='Any', ctx=Load())], ctx=Load()), ctx=Load())"
+    },
+    "src/bisub/safeio.py": {
+      "read_bytes": "arguments(posonlyargs=[], args=[arg(arg='path'), arg(arg='limit')], kwonlyargs=[], kw_defaults=[], defaults=[Name(id='MAX_INPUT_BYTES', ctx=Load())]):",
+      "read_stream": "arguments(posonlyargs=[], args=[arg(arg='stream'), arg(arg='limit')], kwonlyargs=[], kw_defaults=[], defaults=[Name(id='MAX_INPUT_BYTES', ctx=Load())]):",
+      "atomic_write": "arguments(posonlyargs=[], args=[arg(arg='path'), arg(arg='text')], kwonlyargs=[], kw_defaults=[], defaults=[]):"
+    },
+    "src/bisub/units.py": {
+      "character_units": "arguments(posonlyargs=[], args=[arg(arg='char', annotation=Name(id='str', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Name(id='float', ctx=Load())",
+      "reading_units": "arguments(posonlyargs=[], args=[arg(arg='text', annotation=Name(id='str', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Name(id='float', ctx=Load())",
+      "line_limit": "arguments(posonlyargs=[], args=[arg(arg='text', annotation=Name(id='str', ctx=Load())), arg(arg='max_line', annotation=Name(id='float', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[Name(id='DEFAULT_MAX_LINE_UNITS', ctx=Load())]):Name(id='float', ctx=Load())",
+      "cps": "arguments(posonlyargs=[], args=[arg(arg='lines', annotation=Subscript(value=Name(id='list', ctx=Load()), slice=Name(id='str', ctx=Load()), ctx=Load())), arg(arg='duration_ms', annotation=Name(id='int', ctx=Load()))], kwonlyargs=[], kw_defaults=[], defaults=[]):Name(id='float', ctx=Load())"
+    }
+  },
+  "signatures_and_dataclass_fields_unchanged": true,
+  "requirements": [
+    {
+      "requirement": "opencc-python-reimplemented>=0.1.7",
+      "installed": "0.1.7",
+      "satisfies": true
+    }
+  ],
+  "build_system": {
+    "requires": [
+      "setuptools>=84.1.0; python_version >= '3.10'",
+      "setuptools>=82.0.1; python_version < '3.10'"
+    ],
+    "build-backend": "setuptools.build_meta"
+  },
+  "installed": {
+    "pytest": {
+      "version": "9.2.0",
+      "record_hashes_verified": 91,
+      "missing": [],
+      "mismatched": [],
+      "unhashed": 83,
+      "direct_url_present": false,
+      "editable": false
+    },
+    "fonttools": {
+      "version": "4.69.1",
+      "record_hashes_verified": 384,
+      "missing": [],
+      "mismatched": [],
+      "unhashed": 361,
+      "direct_url_present": false,
+      "editable": false
+    },
+    "Brotli": {
+      "version": "1.2.1",
+      "record_hashes_verified": 8,
+      "missing": [],
+      "mismatched": [],
+      "unhashed": 2,
+      "direct_url_present": false,
+      "editable": false
+    },
+    "Markdown": {
+      "version": "3.11.4",
+      "record_hashes_verified": 40,
+      "missing": [],
+      "mismatched": [],
+      "unhashed": 34,
+      "direct_url_present": false,
+      "editable": false
+    },
+    "opencc-python-reimplemented": {
+      "version": "0.1.7",
+      "record_hashes_verified": 35,
+      "missing": [],
+      "mismatched": [],
+      "unhashed": 4,
+      "direct_url_present": false,
+      "editable": false
+    }
+  },
+  "pip_check": {
+    "exit_code": 0,
+    "output": "No broken requirements found."
+  },
+  "supply_chain": {
+    "runtime_dynamic_downloads": false,
+    "user_selected_extensions": false,
+    "dependency_declarations_changed": false,
+    "build_backend": "setuptools.build_meta",
+    "policy": "No dependency installs, remote font/assets, plugin loading or shell execution introduced. PyPI floors and setuptools build requirement remain unpinned; reproducible lockfiles are not provided."
+  },
+  "scope": "Offline installed environment: RECORD integrity is relative to local metadata, not independent provenance. No upstream advisory freshness, wheel signature verification, minimum-version matrix or isolated build."
+}

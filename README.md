@@ -210,16 +210,20 @@ millisecond rounding, including values immediately beside rounding boundaries.
 
 ## Testing
 
-<!-- TESTS: 14341 cases -->
+<!-- TESTS: 41796 cases -->
 
-Round 15: **14,341 tests**, adding 3,400 cases to the 10,941-test
-round-14 baseline (**+31.08%**).
+Round 19: **41,796 tests**, adding 9,645 seeded malformed-input, timestamp,
+Unicode wrapping, decoding, and split-conservation cases to round 18
+(**+30.00%**). The review fixed loss of explicit Unicode line and paragraph
+separators during wrapping; details and dependency findings are in
+[REVIEW-ROUND19.md](REVIEW-ROUND19.md).
 
 From a checkout, install the test extra and run:
 
 ```sh
 python -m pip install -e '.[test,zhconv]'
-pytest --basetemp="$PWD/.pytest-tmp"
+mkdir -p .pytest-tmp/round19
+python -m pytest -q --basetemp="$PWD/.pytest-tmp/round19/full"
 ```
 
 `tests/conftest.py` adds `src` to the import path, so an editable install is not

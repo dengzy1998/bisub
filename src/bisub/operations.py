@@ -23,6 +23,12 @@ def wrap_line(text: str, max_line: float = DEFAULT_MAX_LINE_UNITS) -> List[str]:
     """Wrap at word boundaries when possible, breaking oversized words."""
     if not math.isfinite(max_line) or max_line < 1:
         raise ValueError("max line length must be finite and at least 1 unit")
+    # Unicode line and paragraph separators are explicit breaks, not spaces to
+    # discard when an automatic wrap happens nearby. Return them as physical
+    # line boundaries just like the caller's existing line list represents LF.
+    if "\u2028" in text or "\u2029" in text:
+        return [wrapped for segment in text.replace("\u2029", "\u2028").split("\u2028")
+                for wrapped in wrap_line(segment, max_line)]
     limit = line_limit(text, max_line)
     if reading_units(text) <= limit:
         return [text]
