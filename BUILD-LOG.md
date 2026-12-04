@@ -1,5 +1,15 @@
 # Build log
 
+## 2026-12-04 — round 21
+
+- Added 16,301 deterministic randomized Unicode, timestamp, decoding, and ASS
+  boundary cases; full suite: **70,636 passed, 0 failed** (+30.00%) in 252.93s.
+- No new production-code defect reproduced. The review corrects the earlier
+  setuptools advisory wording: GHSA-h35f-9h28-mq5c concerns Unicode-mismatched
+  manifest exclusion directives, and this project has no `MANIFEST.in`.
+- Full-suite and dependency evidence is in [REVIEW-ROUND21.md](REVIEW-ROUND21.md).
+- Commit and push outcomes are gated on full-suite and secret-scan results.
+
 ## Round 14 — backlog 255, resume #3
 
 - Full suite: **8,341 → 10,941 passed** (+31.17%), zero failures/errors/skips.
@@ -57,6 +67,48 @@ README/API behavior, dependency evidence, profiles and large-input benchmarks.
 - Commit gates: all three suites green, clean candidate-tree/history secret scan
   and whitespace checks. One push attempt per existing origin; actual outcomes
   recorded in the session handoff. No deployments, submissions or installs.
+
+## 2026-12-01 — round 16, item 287
+
+- Fixed mixed-language wrapping fragments exceeding their own CJK default and
+  offset parsing under custom Decimal exponent limits; both reproduced before
+  fixing. See [REVIEW-ROUND16.md](REVIEW-ROUND16.md).
+- Retained the 14,341-test baseline and added 4,310 adversarial contract cases;
+  final full suite: **18,651 passed in 29.20s (+30.05%)**, no failures/errors/skips.
+  Exact command, hashes and README checks are recorded in `tools/round16-validation.json`.
+- README examples, API declarations, installed dependency consistency, fresh
+  benchmark/profile evidence and candidate/history scan receipts accompany the
+  review. No dependency installation, submission or deployment.
+- Push requires all three final suites and scans clean; the final session summary
+  records actual commit/push outcomes without claiming remote publication.
+
+- Actual outcome: `git add` was blocked by read-only `.git/index.lock`; no new
+  commit or push. Changes remain uncommitted. Sibling proposals and their
+  separately validated suite results are under `round16-handoff/`.
+
+## 2026-12-03 — round 17, item 326, resume #3
+
+- Reused the saved review, tests and successful prior runs; left item 299 untouched.
+- No new production defect reproduced. Preserved the existing round-16 wrapping and Decimal fixes without reapplying or committing them. New seeded cases cover malformed SRT/VTT/ASS, randomized ASS schemas, Unicode round trips, UTF-8 decoding, wrapping/splitting conservation and QA reading-unit boundaries.
+- Full suite: **18,651 → 24,651 passed (+32.17%)**; 6,000 new round-17 cases.
+- The checkout already includes the uncommitted round-16 tests/fixes.
+- README usage checks, public API comparison, installed RECORD verification and
+  `pip check` pass. Final candidate/history credential scan is recorded in
+  `tools/round17-secret-scan.json`; audit limits and validation provenance are in
+  [REVIEW-ROUND17.md](REVIEW-ROUND17.md).
+- No commits or public pushes; preserve bisub's separately gated round-16 prerequisites.
+
+## 2026-12-03 — round 18, item 338
+
+- Independent full suites: **24,651 → 32,151 passed (+30.42%)**,
+  adding 7,500 deterministic composition/resource/fault cases.
+- No new production defect reproduced; production and inherited test hashes
+  match the initial working-tree snapshot. Round-16 gate/handoff untouched.
+- Fresh API/dependency integrity checks, `pip check`, large-input profiles and
+  offline README examples accompany [REVIEW-ROUND18.md](REVIEW-ROUND18.md).
+- Exact run summaries and hashes: `tools/round18-validation.json`; full logs:
+  `tools/round18-baseline.log` and `tools/round18-full.log`.
+- Publication outcome is recorded in the review; nothing deployed/submitted.
 
 ## 2026-12-03 — round 19
 

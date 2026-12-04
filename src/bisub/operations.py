@@ -52,7 +52,14 @@ def wrap_line(text: str, max_line: float = DEFAULT_MAX_LINE_UNITS) -> List[str]:
         start = cut
         while start < len(text) and text[start].isspace():
             start += 1
-    return output
+    if limit != DEFAULT_MAX_LINE_UNITS:
+        return output
+    # A mixed input may use 21 units, but a fragment can become CJK-heavy
+    # and acquire the smaller default. Rewrap only those fragments. Each
+    # such pass uses 18 units, so it cannot produce another oversized line.
+    return [wrapped for line in output
+            for wrapped in (wrap_line(line, max_line)
+                            if reading_units(line) > line_limit(line, max_line) else [line])]
 
 
 def _text_parts(lines: List[str], count: int) -> List[str]:

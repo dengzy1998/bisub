@@ -5,7 +5,7 @@ import json
 import math
 import re
 import sys
-from decimal import Decimal, InvalidOperation, localcontext
+from decimal import Decimal, InvalidOperation
 from typing import List, Optional
 
 from . import __version__, operations
@@ -25,10 +25,11 @@ def offset_ms(value: str) -> int:
         raise argparse.ArgumentTypeError("offset must be finite")
     # Float is only the compatibility/finite-range gate above. Decimal input
     # must retain its millisecond precision, including half-even tie rounding.
-    with localcontext() as context:
-        context.prec = len(match.group(1)) + 4
-        exact = Decimal(match.group(1)) * (1 if match.group(2) == "ms" else 1000)
-        return round(exact)
+    sign, digits, exponent = Decimal(match.group(1)).as_tuple()
+    # Tuple construction shifts the scale without inheriting the caller's
+    # precision, exponent limits or Decimal arithmetic traps.
+    exact = Decimal((sign, digits, exponent + (0 if match.group(2) == "ms" else 3)))
+    return round(exact)
 
 
 def _positive(value: str) -> float:

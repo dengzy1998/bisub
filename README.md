@@ -61,7 +61,8 @@ bisub convert input.ass output.srt
 
 Shift cues forward or backward; times clamp to zero, and cues ending before zero
 are dropped. Decimal offsets are rounded exactly to integer milliseconds,
-using half-even rounding at an exact half millisecond:
+using half-even rounding at an exact half millisecond. The Python offset parser
+also remains exact under custom Decimal precision and exponent limits:
 
 ```sh
 bisub shift input.srt --by 1.5s -o delayed.srt
@@ -157,7 +158,9 @@ CPS is reading units divided by cue duration in seconds. Default split threshold
 is **20 units/s**; QA warns above **25 units/s**. The default line limit is
 **21 units**, reduced to **18** for CJK-heavy lines (a majority of non-whitespace
 characters have weight 1). Setting a nondefault `--max-line` uses that limit for
-all text. Constants live together in `src/bisub/units.py`.
+all text. Wrapped fragments are checked against their own language mix, so a
+CJK-heavy fragment of a mixed line also uses the 18-unit default. Constants live
+together in `src/bisub/units.py`.
 
 ## Format notes
 
@@ -210,7 +213,13 @@ millisecond rounding, including values immediately beside rounding boundaries.
 
 ## Testing
 
-<!-- TESTS: 54335 cases -->
+<!-- TESTS: 70636 cases -->
+
+Round 21 working-tree verification: **70,636 tests**, adding 16,301 seeded
+Unicode, timestamp-boundary, byte-decoding, and malformed-ASS contracts to the
+54,335-case round-20 baseline (**+30.00%**). See
+[REVIEW-ROUND21.md](REVIEW-ROUND21.md) for findings, dependency review, and
+validation scope.
 
 Round 20 working-tree verification: **54,335 tests**, adding 12,539 deterministic malformed-input,
 Unicode and contract cases to the 41,796-case round-19 baseline
@@ -224,9 +233,10 @@ changes, which remain uncommitted and are excluded from the public candidate.
 From a checkout, install the test extra and run:
 
 ```sh
-python -m pip install -e '.[test,zhconv]'
-mkdir -p .pytest-tmp/round20
-python -m pytest -q --basetemp="$PWD/.pytest-tmp/round20/full"
+python -m venv .venv
+.venv/bin/python -m pip install -e '.[test,zhconv]'
+mkdir -p .pytest-tmp/round21
+.venv/bin/python -m pytest -q --basetemp="$PWD/.pytest-tmp/round21/full"
 ```
 
 `tests/conftest.py` adds `src` to the import path, so an editable install is not
@@ -362,3 +372,8 @@ CJK-heavy lines retain the 18-unit default when `max_line=21`; this also
 applies to the Python QA API. A nondefault limit is used literally. Format
 conversion chains retain scalar text subject to each format’s structural and
 precision rules; ASS timestamps truncate to centiseconds.
+
+## Round 16 review
+
+See [REVIEW-ROUND16.md](REVIEW-ROUND16.md) for fragment-limit and Decimal-context
+fixes, independent adversarial regression tests, and validation evidence.
