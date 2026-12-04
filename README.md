@@ -213,7 +213,13 @@ millisecond rounding, including values immediately beside rounding boundaries.
 
 ## Testing
 
-<!-- TESTS: 70636 cases -->
+<!-- TESTS: 91827 cases -->
+
+Round 22 working-tree verification: **91,827 tests**, adding 21,191 seeded
+timestamp, malformed-cue recovery, Unicode payload, and decoding cases to the
+70,636-case round-21 baseline (**+30.00%**). See
+[REVIEW-ROUND22.md](REVIEW-ROUND22.md) for adversarial findings and dependency
+review.
 
 Round 21 working-tree verification: **70,636 tests**, adding 16,301 seeded
 Unicode, timestamp-boundary, byte-decoding, and malformed-ASS contracts to the
@@ -235,8 +241,8 @@ From a checkout, install the test extra and run:
 ```sh
 python -m venv .venv
 .venv/bin/python -m pip install -e '.[test,zhconv]'
-mkdir -p .pytest-tmp/round21
-.venv/bin/python -m pytest -q --basetemp="$PWD/.pytest-tmp/round21/full"
+mkdir -p .pytest-tmp/round22
+.venv/bin/python -m pytest -q --basetemp="$PWD/.pytest-tmp/round22/full"
 ```
 
 `tests/conftest.py` adds `src` to the import path, so an editable install is not
