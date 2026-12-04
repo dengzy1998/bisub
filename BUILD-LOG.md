@@ -70,3 +70,16 @@ README/API behavior, dependency evidence, profiles and large-input benchmarks.
   upstream Py3.9/macOS normalization advisory is recorded in
   [REVIEW-ROUND19.md](REVIEW-ROUND19.md).
 - Fresh README testing instructions and basetemp path use `.pytest-tmp/round19`.
+
+## 2026-12-04 — round 20
+
+- Fresh-lens review: Independent exhaustive-overlap and shift/clamp oracles, malformed timestamps with recovery, shuffled ASS schemas, strict random-byte decoding, explicit Unicode breaks and subnormal CPS segmentation.
+- No new production defect reproduced; added 12,539 cases, for a target full
+  suite of **54,335** (+30.00%). Actual results are recorded in
+  `tools/round20-validation.json` and [REVIEW-ROUND20.md](REVIEW-ROUND20.md).
+- Rechecked installed package consistency/integrity and targeted official OSV
+  advisories; direct OSV query-batch access was blocked. Existing Python 3.9
+  build-backend advisory and lack of artifact pinning remain disclosed.
+- Final scans, isolated bisub candidate checks and publication outcomes are
+  recorded separately; item 299 remains untouched.
+- Verified full working-tree result: **54335 passed in 459.66s (0:07:39)**, exit status 0.

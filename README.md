@@ -210,20 +210,23 @@ millisecond rounding, including values immediately beside rounding boundaries.
 
 ## Testing
 
-<!-- TESTS: 41796 cases -->
+<!-- TESTS: 54335 cases -->
 
-Round 19: **41,796 tests**, adding 9,645 seeded malformed-input, timestamp,
-Unicode wrapping, decoding, and split-conservation cases to round 18
-(**+30.00%**). The review fixed loss of explicit Unicode line and paragraph
-separators during wrapping; details and dependency findings are in
-[REVIEW-ROUND19.md](REVIEW-ROUND19.md).
+Round 20 working-tree verification: **54,335 tests**, adding 12,539 deterministic malformed-input,
+Unicode and contract cases to the 41,796-case round-19 baseline
+(**+30.00%**). See [REVIEW-ROUND20.md](REVIEW-ROUND20.md) for the
+coverage, supply-chain review and validation limits.
+
+The isolated round-20 commit candidate contains **44,025 tests**. The larger
+working-tree count includes 10,310 gated round-16/17 tests and their supporting
+changes, which remain uncommitted and are excluded from the public candidate.
 
 From a checkout, install the test extra and run:
 
 ```sh
 python -m pip install -e '.[test,zhconv]'
-mkdir -p .pytest-tmp/round19
-python -m pytest -q --basetemp="$PWD/.pytest-tmp/round19/full"
+mkdir -p .pytest-tmp/round20
+python -m pytest -q --basetemp="$PWD/.pytest-tmp/round20/full"
 ```
 
 `tests/conftest.py` adds `src` to the import path, so an editable install is not

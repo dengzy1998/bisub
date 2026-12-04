@@ -1,0 +1,27 @@
+{
+  "checked_on": "2026-12-04",
+  "method": "Official OSV advisory pages retrieved with connected web tool; targeted manual review, not exhaustive inventory",
+  "advisories": [
+    {
+      "id": "GHSA-h35f-9h28-mq5c",
+      "url": "https://osv.dev/vulnerability/GHSA-h35f-9h28-mq5c",
+      "finding": "macOS Unicode normalization can bypass sdist manifest exclusions; OSV lists the fix at setuptools 83.0.0. Python 3.9 floor 82.0.1 remains exposed."
+    },
+    {
+      "id": "CVE-2025-66034",
+      "url": "https://osv.dev/vulnerability/CVE-2025-66034",
+      "finding": "fontTools varLib handling of malicious designspace input can write arbitrary files; documented fixed version is 4.60.2."
+    },
+    {
+      "id": "PYSEC-2026-4322",
+      "url": "https://osv.dev/vulnerability/PYSEC-2026-4322",
+      "finding": "The native Brotli decoder has a memory corruption vulnerability through version 1.2.0; fixed at 1.2.1."
+    },
+    {
+      "id": "CVE-2025-69534",
+      "url": "https://osv.dev/vulnerability/CVE-2025-69534",
+      "finding": "Malformed markup can cause uncaught assertions in Markdown 3.8; fixed at 3.8.1."
+    }
+  ],
+  "limitation": "Direct OSV querybatch access was denied by network policy. No claim of zero current vulnerabilities or independent artifact provenance."
+}

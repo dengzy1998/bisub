@@ -1,0 +1,12 @@
+{
+  "seed": 20,
+  "inputs": 20000,
+  "readers": [
+    "bisub.formats.parse_srt",
+    "bisub.formats.parse_vtt",
+    "bisub.formats.parse_ass"
+  ],
+  "expected_rejections": 40065,
+  "unexpected_exceptions": 0,
+  "script_sha256": "b8523571347a35fd24ee5140f66959e18e7486e18c08ef76def73dd366da5088"
+}

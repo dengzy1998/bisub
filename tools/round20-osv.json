@@ -1,0 +1,62 @@
+{
+  "checked_at": "2026-12-04T03:19:37.558266+00:00",
+  "queries": [
+    {
+      "package": {
+        "name": "setuptools",
+        "ecosystem": "PyPI"
+      },
+      "version": "84.1.0"
+    },
+    {
+      "package": {
+        "name": "setuptools",
+        "ecosystem": "PyPI"
+      },
+      "version": "82.0.1"
+    },
+    {
+      "package": {
+        "name": "fonttools",
+        "ecosystem": "PyPI"
+      },
+      "version": "4.60.2"
+    },
+    {
+      "package": {
+        "name": "fonttools",
+        "ecosystem": "PyPI"
+      },
+      "version": "4.69.1"
+    },
+    {
+      "package": {
+        "name": "Brotli",
+        "ecosystem": "PyPI"
+      },
+      "version": "1.2.1"
+    },
+    {
+      "package": {
+        "name": "Markdown",
+        "ecosystem": "PyPI"
+      },
+      "version": "3.8.1"
+    },
+    {
+      "package": {
+        "name": "Markdown",
+        "ecosystem": "PyPI"
+      },
+      "version": "3.11.4"
+    },
+    {
+      "package": {
+        "name": "opencc-python-reimplemented",
+        "ecosystem": "PyPI"
+      },
+      "version": "0.1.7"
+    }
+  ],
+  "error": "<urlopen error [Errno 1] Operation not permitted>"
+}
